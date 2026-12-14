@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+data/timetable_raw.txt
+.vercel
+node_modules/

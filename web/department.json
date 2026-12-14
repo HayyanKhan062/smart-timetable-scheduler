@@ -1,0 +1,2291 @@
+{
+ "meta": {
+  "source": "COMSATS CS Fall 2026 official timetable PDF, course tables parsed with pdftotext",
+  "programs": [
+   "BCS",
+   "BSE",
+   "BAI",
+   "BDS",
+   "BCT"
+  ],
+  "days": [
+   "Monday",
+   "Tuesday",
+   "Wednesday",
+   "Thursday",
+   "Friday",
+   "Saturday"
+  ],
+  "periods": [
+   "08:30",
+   "10:00",
+   "11:30",
+   "13:00",
+   "14:30",
+   "16:00"
+  ],
+  "period_minutes": 90
+ },
+ "lecture_rooms": [
+  "105",
+  "106",
+  "107",
+  "108",
+  "109",
+  "110",
+  "111",
+  "112",
+  "206",
+  "207",
+  "208",
+  "209",
+  "210",
+  "211",
+  "212",
+  "G-05",
+  "G-06",
+  "G-07",
+  "G-08",
+  "B-09",
+  "B-10",
+  "307"
+ ],
+ "lab_rooms": [
+  "CL-2",
+  "CL-5",
+  "CL-6",
+  "CL-7",
+  "CL-8",
+  "CL-9",
+  "CL-10",
+  "CL-11",
+  "CL-12",
+  "CL-13",
+  "CL-14",
+  "CL-15"
+ ],
+ "sections": [
+  "BAI-1",
+  "BAI-2",
+  "BAI-3",
+  "BAI-4",
+  "BCS-1A",
+  "BCS-1B",
+  "BCS-2A",
+  "BCS-2B",
+  "BCS-3A",
+  "BCS-3B",
+  "BCS-4A",
+  "BCS-4B",
+  "BCS-5A",
+  "BCS-5B",
+  "BCS-6A",
+  "BCS-8",
+  "BCT-1",
+  "BCT-2",
+  "BCT-3",
+  "BCT-4",
+  "BCT-5",
+  "BCT-8",
+  "BDS-1",
+  "BDS-2",
+  "BDS-3",
+  "BDS-4",
+  "BDS-5",
+  "BDS-6",
+  "BDS-7",
+  "BSE-1A",
+  "BSE-2A",
+  "BSE-3A",
+  "BSE-3B",
+  "BSE-4"
+ ],
+ "teachers": [
+  "(0 0)",
+  "(0 1)",
+  "(0,0)",
+  "(3 0)",
+  "1 (0 1)",
+  "1 (0 1) Dr. Zainab Sadiq",
+  "Anayat Ullah",
+  "Asma Khalid Butt",
+  "Atique Ahmed Zafar",
+  "Ch Afaq",
+  "Dr. Aamna Nazir",
+  "Dr. Basharat Mehmood",
+  "Dr. Basit Raza",
+  "Dr. Farhan Haq",
+  "Dr. Farhana Jabeen",
+  "Dr. Fawad Ali",
+  "Dr. Hassan Mehboob",
+  "Dr. Iffat Jabeen",
+  "Dr. Inayat ur Rehman",
+  "Dr. Irfan Latif",
+  "Dr. Javed Iqbal",
+  "Dr. Manshoor Ahmed",
+  "Dr. Maria Farooq",
+  "Dr. Mariam Akbar",
+  "Dr. Maryam Mehmood",
+  "Dr. Nusrat Shaheen",
+  "Dr. Rasool Bukhsh",
+  "Dr. Rizwan Azam",
+  "Dr. Rubina Adnan",
+  "Dr. Saira Beg",
+  "Dr. Samera Batool",
+  "Dr. Shagufta Yasmin",
+  "Dr. Sheneela Naz",
+  "Dr. Tariq Hussain",
+  "Dr. Tehsin Kanwal",
+  "Dr. Ume Farwa",
+  "Dr. Usman Yaseen",
+  "Dr. Uzair Iqbal Junjua",
+  "Dr. Yasir Munir",
+  "Dr. Zahoor Shah",
+  "Friday (1430 - 1600)",
+  "Hafiza Sundas",
+  "Haseena Kainat",
+  "Hilal Jaan",
+  "Jamal LAMARANA JALLOW",
+  "Mohammad Harris",
+  "Mr. Abeer Farooq",
+  "Mr. Ali Naqi",
+  "Mr. Anwar Shaukat",
+  "Mr. Atique Ahmed Zafar",
+  "Mr. Attiq ur Rehman",
+  "Mr. Haseeb ur Rehman",
+  "Mr. Jamal LAMARANA JALLOW",
+  "Mr. Khurram Iqbal",
+  "Mr. Mehmood-ul Hassan",
+  "Mr. Mohammad Harris",
+  "Mr. Muhammad Ahsan",
+  "Mr. Muhammad Ali",
+  "Mr. Muhammad Rashid Mukhtar",
+  "Mr. Muzafar Iqbal",
+  "Mr. Omer Vikas",
+  "Mr. Qasim Malik",
+  "Mr. Rizwan Rashid",
+  "Mr. Sadan Ali",
+  "Mr. Tahir Khan",
+  "Mr. Tanveer Ahmed",
+  "Mr. Umar Iqbal",
+  "Mr. Umar Nauman",
+  "Mr. Umar Sheraz",
+  "Mr. Waqas Ali",
+  "Mr. Zahid Anwar",
+  "Ms. Asma Khalid Butt",
+  "Ms. Ayesha Hussain",
+  "Ms. Farah Saeed",
+  "Ms. Haseena Kainat",
+  "Ms. Hilal Jan",
+  "Ms. Lailma Javed",
+  "Ms. Lubna Waqar",
+  "Ms. Mehak",
+  "Ms. Memoona Javed",
+  "Ms. Mudassirah Bibi",
+  "Ms. Nazish Bashir",
+  "Ms. Saadia Maryam",
+  "Ms. Sadaf Asif",
+  "Ms. Saira Ali Husnain",
+  "Ms. Sajida Kalsoom",
+  "Ms. Samiya Abdul Wahid",
+  "Ms. Sana Nasir",
+  "Ms. Sara Ali",
+  "Ms. Shafaq Rasheed",
+  "Ms. Shazia Mehboob",
+  "Ms. Waliya Fatima",
+  "Ms. Zahida Walayat",
+  "Prof. Dr. Ahmed Naseem Alvi",
+  "Prof. Dr. Bilal Ashraf",
+  "Prof. Dr. M. Manzoor Illahi Tamimy",
+  "Prof. Dr. Muhammad Sajjad",
+  "Prof. Dr. Shams ul Islam",
+  "Prof. Dr. Shumaila Javeed",
+  "Prof. Dr. Tariq Bashir",
+  "Prof. Dr. Zahid Ahmad",
+  "Saadia Maryam",
+  "Syed Ali Taqi",
+  "Tahir Khan",
+  "Zaeem Akbar"
+ ],
+ "courses": [
+  {
+   "section": "BCS-1A",
+   "program": "BCS",
+   "code": "CSC101",
+   "title": "Applications of Information and Communication Technologies",
+   "teacher": "Ms. Ayesha Hussain",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BCS-1A",
+   "program": "BCS",
+   "code": "CSC101",
+   "title": "Applications of Information and Communication Technologies",
+   "teacher": "Ms. Waliya Fatima",
+   "kind": "lab",
+   "sessions": 1
+  },
+  {
+   "section": "BCS-1A",
+   "program": "BCS",
+   "code": "CSC103",
+   "title": "Programming Fundamentals",
+   "teacher": "Mr. Rizwan Rashid",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BCS-1A",
+   "program": "BCS",
+   "code": "CSC103",
+   "title": "Programming Fundamentals",
+   "teacher": "Anayat Ullah",
+   "kind": "lab",
+   "sessions": 1
+  },
+  {
+   "section": "BCS-1A",
+   "program": "BCS",
+   "code": "HUM222",
+   "title": "Fundamentals of International Relations",
+   "teacher": "Ms. Shazia Mehboob",
+   "kind": "theory",
+   "sessions": 1
+  },
+  {
+   "section": "BCS-1A",
+   "program": "BCS",
+   "code": "HUM104",
+   "title": "Functional English",
+   "teacher": "Mr. Ali Naqi",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BCS-1A",
+   "program": "BCS",
+   "code": "MTH091",
+   "title": "Pre-Calculus I Only for Pre-medical Students",
+   "teacher": "Dr. Fawad Ali",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BCS-1A",
+   "program": "BCS",
+   "code": "HUM161",
+   "title": "Fehm ul Quran- I",
+   "teacher": "1 (0 1) Dr. Zainab Sadiq",
+   "kind": "theory",
+   "sessions": 1
+  },
+  {
+   "section": "BCS-1B",
+   "program": "BCS",
+   "code": "CSC101",
+   "title": "Applications of Information and Communication Technologies",
+   "teacher": "Ms. Ayesha Hussain",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BCS-1B",
+   "program": "BCS",
+   "code": "CSC103",
+   "title": "Programming Fundamentals",
+   "teacher": "Mr. Muzafar Iqbal",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BCS-1B",
+   "program": "BCS",
+   "code": "CSC103",
+   "title": "Programming Fundamentals",
+   "teacher": "Anayat Ullah",
+   "kind": "lab",
+   "sessions": 1
+  },
+  {
+   "section": "BCS-1B",
+   "program": "BCS",
+   "code": "HUM222",
+   "title": "Fundamentals of International Relations",
+   "teacher": "Mr. Attiq ur Rehman",
+   "kind": "theory",
+   "sessions": 1
+  },
+  {
+   "section": "BCS-1B",
+   "program": "BCS",
+   "code": "HUM104",
+   "title": "Functional English",
+   "teacher": "Mr. Ali Naqi",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BCS-1B",
+   "program": "BCS",
+   "code": "MTH091",
+   "title": "Pre-Calculus I Only for Pre-medical Students",
+   "teacher": "Dr. Fawad Ali",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BCS-1B",
+   "program": "BCS",
+   "code": "HUM161",
+   "title": "Fehm ul Quran- I",
+   "teacher": "1 (0 1) Dr. Zainab Sadiq",
+   "kind": "theory",
+   "sessions": 1
+  },
+  {
+   "section": "BSE-1A",
+   "program": "BSE",
+   "code": "CSC101",
+   "title": "Applications of Information and Communication Technologies",
+   "teacher": "Ms. Hilal Jan",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BSE-1A",
+   "program": "BSE",
+   "code": "CSC101",
+   "title": "Applications of Information and Communication Technologies",
+   "teacher": "Ms. Sana Nasir",
+   "kind": "lab",
+   "sessions": 1
+  },
+  {
+   "section": "BSE-1A",
+   "program": "BSE",
+   "code": "CSC103",
+   "title": "Programming Fundamentals",
+   "teacher": "Mr. Muzafar Iqbal",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BSE-1A",
+   "program": "BSE",
+   "code": "CSC103",
+   "title": "Programming Fundamentals",
+   "teacher": "Ms. Sadaf Asif",
+   "kind": "lab",
+   "sessions": 1
+  },
+  {
+   "section": "BSE-1A",
+   "program": "BSE",
+   "code": "HUM222",
+   "title": "Fundamentals of International Relations",
+   "teacher": "Mr. Attiq ur Rehman",
+   "kind": "theory",
+   "sessions": 1
+  },
+  {
+   "section": "BSE-1A",
+   "program": "BSE",
+   "code": "HUM104",
+   "title": "Functional English",
+   "teacher": "Mr. Ali Naqi",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BSE-1A",
+   "program": "BSE",
+   "code": "MTH091",
+   "title": "Pre-Calculus I Only for Pre-medical Students",
+   "teacher": "Dr. Iffat Jabeen",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BSE-1A",
+   "program": "BSE",
+   "code": "HUM161",
+   "title": "Fehm ul Quran- I",
+   "teacher": "1 (0 1) Dr. Zainab Sadiq",
+   "kind": "theory",
+   "sessions": 1
+  },
+  {
+   "section": "BAI-1",
+   "program": "BAI",
+   "code": "CSC101",
+   "title": "Applications of Information and Communication Technologies",
+   "teacher": "Mr. Umar Iqbal",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BAI-1",
+   "program": "BAI",
+   "code": "CSC101",
+   "title": "Applications of Information and Communication Technologies",
+   "teacher": "Mr. Umar Iqbal",
+   "kind": "lab",
+   "sessions": 1
+  },
+  {
+   "section": "BAI-1",
+   "program": "BAI",
+   "code": "CSC103",
+   "title": "Programming Fundamentals",
+   "teacher": "Prof. Dr. M. Manzoor Illahi Tamimy",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BAI-1",
+   "program": "BAI",
+   "code": "CSC103",
+   "title": "Programming Fundamentals",
+   "teacher": "Prof. Dr. M. Manzoor Illahi Tamimy",
+   "kind": "lab",
+   "sessions": 1
+  },
+  {
+   "section": "BAI-1",
+   "program": "BAI",
+   "code": "HUM222",
+   "title": "Fundamentals of International Relations",
+   "teacher": "Ms. Shazia Mehboob",
+   "kind": "theory",
+   "sessions": 1
+  },
+  {
+   "section": "BAI-1",
+   "program": "BAI",
+   "code": "HUM104",
+   "title": "Functional English",
+   "teacher": "Mr. Ali Naqi",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BAI-1",
+   "program": "BAI",
+   "code": "MTH091",
+   "title": "Pre-Calculus I Only for Pre-medical Students",
+   "teacher": "Dr. Iffat Jabeen",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BAI-1",
+   "program": "BAI",
+   "code": "HUM161",
+   "title": "Fehm ul Quran- I",
+   "teacher": "1 (0 1) Dr. Zainab Sadiq",
+   "kind": "theory",
+   "sessions": 1
+  },
+  {
+   "section": "BDS-1",
+   "program": "BDS",
+   "code": "CSC101",
+   "title": "Applications of Information and Communication Technologies",
+   "teacher": "Mr. Waqas Ali",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BDS-1",
+   "program": "BDS",
+   "code": "CSC101",
+   "title": "Applications of Information and Communication Technologies",
+   "teacher": "Mr. Waqas Ali",
+   "kind": "lab",
+   "sessions": 1
+  },
+  {
+   "section": "BDS-1",
+   "program": "BDS",
+   "code": "CSC103",
+   "title": "Programming Fundamentals",
+   "teacher": "Mr. Rizwan Rashid",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BDS-1",
+   "program": "BDS",
+   "code": "CSC103",
+   "title": "Programming Fundamentals",
+   "teacher": "Ms. Sadaf Asif",
+   "kind": "lab",
+   "sessions": 1
+  },
+  {
+   "section": "BDS-1",
+   "program": "BDS",
+   "code": "HUM222",
+   "title": "Fundamentals of International Relations",
+   "teacher": "Ms. Shazia Mehboob",
+   "kind": "theory",
+   "sessions": 1
+  },
+  {
+   "section": "BDS-1",
+   "program": "BDS",
+   "code": "HUM104",
+   "title": "Functional English",
+   "teacher": "Mr. Ali Naqi",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BDS-1",
+   "program": "BDS",
+   "code": "MTH091",
+   "title": "Pre-Calculus I Only for Pre-medical Students",
+   "teacher": "Dr. Iffat Jabeen",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BDS-1",
+   "program": "BDS",
+   "code": "HUM161",
+   "title": "Fehm ul Quran- I",
+   "teacher": "1 (0 1) Dr. Zainab Sadiq",
+   "kind": "theory",
+   "sessions": 1
+  },
+  {
+   "section": "BCT-1",
+   "program": "BCT",
+   "code": "CSC101",
+   "title": "Applications of Information and Communication Technologies",
+   "teacher": "Haseena Kainat",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BCT-1",
+   "program": "BCT",
+   "code": "CSC101",
+   "title": "Applications of Information and Communication Technologies",
+   "teacher": "Asma Khalid Butt",
+   "kind": "lab",
+   "sessions": 1
+  },
+  {
+   "section": "BCT-1",
+   "program": "BCT",
+   "code": "CSC103",
+   "title": "Programming Fundamentals",
+   "teacher": "Ms. Asma Khalid Butt",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BCT-1",
+   "program": "BCT",
+   "code": "CSC103",
+   "title": "Programming Fundamentals",
+   "teacher": "Ms. Sadaf Asif",
+   "kind": "lab",
+   "sessions": 1
+  },
+  {
+   "section": "BCT-1",
+   "program": "BCT",
+   "code": "HUM222",
+   "title": "Fundamentals of International Relations",
+   "teacher": "Mr. Attiq ur Rehman",
+   "kind": "theory",
+   "sessions": 1
+  },
+  {
+   "section": "BCT-1",
+   "program": "BCT",
+   "code": "HUM104",
+   "title": "Functional English",
+   "teacher": "Mr. Ali Naqi",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BCT-1",
+   "program": "BCT",
+   "code": "MTH091",
+   "title": "Pre-Calculus I Only for Pre-medical Students",
+   "teacher": "Dr. Iffat Jabeen",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BCT-1",
+   "program": "BCT",
+   "code": "HUM161",
+   "title": "Fehm ul Quran- I",
+   "teacher": "1 (0 1)",
+   "kind": "theory",
+   "sessions": 1
+  },
+  {
+   "section": "BCS-2A",
+   "program": "BCS",
+   "code": "CSC241",
+   "title": "Object Oriented Programming",
+   "teacher": "Ms. Sajida Kalsoom",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BCS-2A",
+   "program": "BCS",
+   "code": "CSC241",
+   "title": "Object Oriented Programming",
+   "teacher": "Ms. Sajida Kalsoom",
+   "kind": "lab",
+   "sessions": 1
+  },
+  {
+   "section": "BCS-2A",
+   "program": "BCS",
+   "code": "BIO310",
+   "title": "Introduction to Bioinformatics",
+   "teacher": "Dr. Maryam Mehmood",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BCS-2A",
+   "program": "BCS",
+   "code": "BIO310",
+   "title": "Introduction to Bioinformatics",
+   "teacher": "Dr. Maryam Mehmood",
+   "kind": "lab",
+   "sessions": 1
+  },
+  {
+   "section": "BCS-2A",
+   "program": "BCS",
+   "code": "CSC102",
+   "title": "Discrete Structures",
+   "teacher": "Mr. Haseeb ur Rehman",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BCS-2A",
+   "program": "BCS",
+   "code": "HUM121",
+   "title": "Technical and Business Writing",
+   "teacher": "Dr. Maria Farooq",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BCS-2A",
+   "program": "BCS",
+   "code": "MTH092",
+   "title": "Pre-Calculus II Only for Pre-medical Students",
+   "teacher": "Dr. Tariq Hussain",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BCS-2A",
+   "program": "BCS",
+   "code": "HUM162",
+   "title": "Fehm-e-Quran II Friday (1430 - 1600)",
+   "teacher": "(0 1)",
+   "kind": "theory",
+   "sessions": 1
+  },
+  {
+   "section": "BCS-2B",
+   "program": "BCS",
+   "code": "CSC241",
+   "title": "Object Oriented Programming",
+   "teacher": "Dr. Yasir Munir",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BCS-2B",
+   "program": "BCS",
+   "code": "CSC241",
+   "title": "Object Oriented Programming",
+   "teacher": "Ms. Sajida Kalsoom",
+   "kind": "lab",
+   "sessions": 1
+  },
+  {
+   "section": "BCS-2B",
+   "program": "BCS",
+   "code": "BIO310",
+   "title": "Introduction to Bioinformatics",
+   "teacher": "Dr. Maryam Mehmood",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BCS-2B",
+   "program": "BCS",
+   "code": "BIO310",
+   "title": "Introduction to Bioinformatics",
+   "teacher": "Dr. Maryam Mehmood",
+   "kind": "lab",
+   "sessions": 1
+  },
+  {
+   "section": "BCS-2B",
+   "program": "BCS",
+   "code": "CSC102",
+   "title": "Discrete Structures",
+   "teacher": "Mr. Haseeb ur Rehman",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BCS-2B",
+   "program": "BCS",
+   "code": "HUM121",
+   "title": "Technical and Business Writing",
+   "teacher": "Dr. Maria Farooq",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BCS-2B",
+   "program": "BCS",
+   "code": "MTH092",
+   "title": "Pre-Calculus II Only for Pre-medical Students",
+   "teacher": "Dr. Tariq Hussain",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BCS-2B",
+   "program": "BCS",
+   "code": "HUM162",
+   "title": "Fehm-e-Quran II Friday (1430 - 1600)",
+   "teacher": "(0 1)",
+   "kind": "theory",
+   "sessions": 1
+  },
+  {
+   "section": "BSE-2A",
+   "program": "BSE",
+   "code": "CSC241",
+   "title": "Object Oriented Programming",
+   "teacher": "Mr. Muzafar Iqbal",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BSE-2A",
+   "program": "BSE",
+   "code": "BIO310",
+   "title": "Introduction to Bioinformatics",
+   "teacher": "Dr. Farhan Haq",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BSE-2A",
+   "program": "BSE",
+   "code": "BIO310",
+   "title": "Introduction to Bioinformatics",
+   "teacher": "Dr. Farhan Haq",
+   "kind": "lab",
+   "sessions": 1
+  },
+  {
+   "section": "BSE-2A",
+   "program": "BSE",
+   "code": "CSC102",
+   "title": "Discrete Structures",
+   "teacher": "Dr. Saira Beg",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BSE-2A",
+   "program": "BSE",
+   "code": "HUM121",
+   "title": "Technical and Business Writing",
+   "teacher": "Mr. Mehmood-ul Hassan",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BSE-2A",
+   "program": "BSE",
+   "code": "MTH092",
+   "title": "Pre-Calculus II Only for Pre-medical Students",
+   "teacher": "Dr. Tariq Hussain",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BSE-2A",
+   "program": "BSE",
+   "code": "HUM162",
+   "title": "Fehm-e-Quran II Friday (1430 - 1600)",
+   "teacher": "Friday (1430 - 1600)",
+   "kind": "theory",
+   "sessions": 1
+  },
+  {
+   "section": "BAI-2",
+   "program": "BAI",
+   "code": "CSC241",
+   "title": "Object Oriented Programming",
+   "teacher": "Ms. Sajida Kalsoom",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BAI-2",
+   "program": "BAI",
+   "code": "CSC241",
+   "title": "Object Oriented Programming",
+   "teacher": "Ms. Sajida Kalsoom",
+   "kind": "lab",
+   "sessions": 1
+  },
+  {
+   "section": "BAI-2",
+   "program": "BAI",
+   "code": "BIO310",
+   "title": "Introduction to Bioinformatics",
+   "teacher": "Dr. Hassan Mehboob",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BAI-2",
+   "program": "BAI",
+   "code": "BIO310",
+   "title": "Introduction to Bioinformatics",
+   "teacher": "Dr. Hassan Mehboob",
+   "kind": "lab",
+   "sessions": 1
+  },
+  {
+   "section": "BAI-2",
+   "program": "BAI",
+   "code": "CSC102",
+   "title": "Discrete Structures",
+   "teacher": "Dr. Sheneela Naz",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BAI-2",
+   "program": "BAI",
+   "code": "HUM121",
+   "title": "Technical and Business Writing",
+   "teacher": "Mr. Mehmood-ul Hassan",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BAI-2",
+   "program": "BAI",
+   "code": "MTH092",
+   "title": "Pre-Calculus II Only for Pre-medical Students",
+   "teacher": "Dr. Zahoor Shah",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BAI-2",
+   "program": "BAI",
+   "code": "HUM162",
+   "title": "Fehm-e-Quran II Friday (1430 - 1600)",
+   "teacher": "Friday (1430 - 1600)",
+   "kind": "theory",
+   "sessions": 1
+  },
+  {
+   "section": "BDS-2",
+   "program": "BDS",
+   "code": "CSC241",
+   "title": "Object Oriented Programming",
+   "teacher": "Mr. Rizwan Rashid",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BDS-2",
+   "program": "BDS",
+   "code": "CSC241",
+   "title": "Object Oriented Programming",
+   "teacher": "Mr. Rizwan Rashid",
+   "kind": "lab",
+   "sessions": 1
+  },
+  {
+   "section": "BDS-2",
+   "program": "BDS",
+   "code": "BIO310",
+   "title": "Introduction to Bioinformatics",
+   "teacher": "Prof. Dr. Muhammad Sajjad",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BDS-2",
+   "program": "BDS",
+   "code": "BIO310",
+   "title": "Introduction to Bioinformatics",
+   "teacher": "Prof. Dr. Muhammad Sajjad",
+   "kind": "lab",
+   "sessions": 1
+  },
+  {
+   "section": "BDS-2",
+   "program": "BDS",
+   "code": "CSC102",
+   "title": "Discrete Structures",
+   "teacher": "Dr. Saira Beg",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BDS-2",
+   "program": "BDS",
+   "code": "HUM121",
+   "title": "Technical and Business Writing",
+   "teacher": "Ms. Saira Ali Husnain",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BDS-2",
+   "program": "BDS",
+   "code": "MTH092",
+   "title": "Pre-Calculus II Only for Pre-medical Students",
+   "teacher": "Dr. Zahoor Shah",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BDS-2",
+   "program": "BDS",
+   "code": "HUM162",
+   "title": "Fehm-e-Quran II Friday (0830 - 1000)",
+   "teacher": "Dr. Ume Farwa",
+   "kind": "theory",
+   "sessions": 1
+  },
+  {
+   "section": "BCT-2",
+   "program": "BCT",
+   "code": "CSC241",
+   "title": "Object Oriented Programming",
+   "teacher": "Dr. Yasir Munir",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BCT-2",
+   "program": "BCT",
+   "code": "BIO310",
+   "title": "Introduction to Bioinformatics",
+   "teacher": "Dr. Hassan Mehboob",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BCT-2",
+   "program": "BCT",
+   "code": "BIO310",
+   "title": "Introduction to Bioinformatics",
+   "teacher": "Dr. Hassan Mehboob",
+   "kind": "lab",
+   "sessions": 1
+  },
+  {
+   "section": "BCT-2",
+   "program": "BCT",
+   "code": "CSC102",
+   "title": "Discrete Structures",
+   "teacher": "Dr. Sheneela Naz",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BCT-2",
+   "program": "BCT",
+   "code": "HUM121",
+   "title": "Technical and Business Writing",
+   "teacher": "Ms. Mehak",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BCT-2",
+   "program": "BCT",
+   "code": "MTH092",
+   "title": "Pre-Calculus II Only for Pre-medical Students",
+   "teacher": "Dr. Tariq Hussain",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BCT-2",
+   "program": "BCT",
+   "code": "HUM162",
+   "title": "Fehm-e-Quran II Friday (1430 - 1600)",
+   "teacher": "Dr. Ume Farwa",
+   "kind": "theory",
+   "sessions": 1
+  },
+  {
+   "section": "BCS-3A",
+   "program": "BCS",
+   "code": "EEE240",
+   "title": "Fundamentals of Digital Logic Design",
+   "teacher": "Tahir Khan",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BCS-3A",
+   "program": "BCS",
+   "code": "EEE240",
+   "title": "Fundamentals of Digital Logic Design",
+   "teacher": "Tahir Khan",
+   "kind": "lab",
+   "sessions": 1
+  },
+  {
+   "section": "BCS-3A",
+   "program": "BCS",
+   "code": "CSC211",
+   "title": "Data Structures",
+   "teacher": "Dr. Inayat ur Rehman",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BCS-3A",
+   "program": "BCS",
+   "code": "CSC211",
+   "title": "Data Structures",
+   "teacher": "Dr. Inayat ur Rehman",
+   "kind": "lab",
+   "sessions": 1
+  },
+  {
+   "section": "BCS-3A",
+   "program": "BCS",
+   "code": "CSC270",
+   "title": "Database Systems",
+   "teacher": "Dr. Rubina Adnan",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BCS-3A",
+   "program": "BCS",
+   "code": "CSC270",
+   "title": "Database Systems",
+   "teacher": "Dr. Rubina Adnan",
+   "kind": "lab",
+   "sessions": 1
+  },
+  {
+   "section": "BCS-3A",
+   "program": "BCS",
+   "code": "CSC291",
+   "title": "Software Engineering",
+   "teacher": "Mr. Anwar Shaukat",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BCS-3A",
+   "program": "BCS",
+   "code": "MTH104",
+   "title": "Calculus and Analytic Geometry",
+   "teacher": "Dr. Shagufta Yasmin",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BCS-3A",
+   "program": "BCS",
+   "code": "HUM141",
+   "title": "Seerah of Holy Prophet S.A.W. Online Classes",
+   "teacher": "(0 0)",
+   "kind": "theory",
+   "sessions": 1
+  },
+  {
+   "section": "BCS-3B",
+   "program": "BCS",
+   "code": "EEE240",
+   "title": "Fundamentals of Digital Logic Design",
+   "teacher": "Dr. Rizwan Azam",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BCS-3B",
+   "program": "BCS",
+   "code": "EEE240",
+   "title": "Fundamentals of Digital Logic Design",
+   "teacher": "Dr. Rizwan Azam",
+   "kind": "lab",
+   "sessions": 1
+  },
+  {
+   "section": "BCS-3B",
+   "program": "BCS",
+   "code": "CSC211",
+   "title": "Data Structures",
+   "teacher": "Dr. Inayat ur Rehman",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BCS-3B",
+   "program": "BCS",
+   "code": "CSC211",
+   "title": "Data Structures",
+   "teacher": "Dr. Inayat ur Rehman",
+   "kind": "lab",
+   "sessions": 1
+  },
+  {
+   "section": "BCS-3B",
+   "program": "BCS",
+   "code": "CSC270",
+   "title": "Database Systems",
+   "teacher": "Dr. Rubina Adnan",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BCS-3B",
+   "program": "BCS",
+   "code": "CSC270",
+   "title": "Database Systems",
+   "teacher": "Dr. Rubina Adnan",
+   "kind": "lab",
+   "sessions": 1
+  },
+  {
+   "section": "BCS-3B",
+   "program": "BCS",
+   "code": "CSC291",
+   "title": "Software Engineering",
+   "teacher": "Mr. Anwar Shaukat",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BCS-3B",
+   "program": "BCS",
+   "code": "MTH104",
+   "title": "Calculus and Analytic Geometry",
+   "teacher": "Prof. Dr. Zahid Ahmad",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BCS-3B",
+   "program": "BCS",
+   "code": "HUM141",
+   "title": "Seerah of Holy Prophet S.A.W. Online Classes",
+   "teacher": "(0 0)",
+   "kind": "theory",
+   "sessions": 1
+  },
+  {
+   "section": "BSE-3A",
+   "program": "BSE",
+   "code": "CSC270",
+   "title": "Database Systems",
+   "teacher": "Mohammad Harris",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BSE-3A",
+   "program": "BSE",
+   "code": "CSC270",
+   "title": "Database Systems",
+   "teacher": "Mohammad Harris",
+   "kind": "lab",
+   "sessions": 1
+  },
+  {
+   "section": "BSE-3A",
+   "program": "BSE",
+   "code": "CSC211",
+   "title": "Data Structures",
+   "teacher": "Mr. Zahid Anwar",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BSE-3A",
+   "program": "BSE",
+   "code": "CSC211",
+   "title": "Data Structures",
+   "teacher": "Mr. Zahid Anwar",
+   "kind": "lab",
+   "sessions": 1
+  },
+  {
+   "section": "BSE-3A",
+   "program": "BSE",
+   "code": "EEE240",
+   "title": "Fundamentals of Digital Lagic Design",
+   "teacher": "Prof. Dr. Ahmed Naseem Alvi",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BSE-3A",
+   "program": "BSE",
+   "code": "CSC291",
+   "title": "Software Engineering",
+   "teacher": "Ms. Lailma Javed",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BSE-3A",
+   "program": "BSE",
+   "code": "MTH104",
+   "title": "Calculus and Analytic Geometry",
+   "teacher": "Dr. Shagufta Yasmin",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BSE-3A",
+   "program": "BSE",
+   "code": "HUM101",
+   "title": "Understanding Quran Online Classes",
+   "teacher": "(0 0)",
+   "kind": "theory",
+   "sessions": 1
+  },
+  {
+   "section": "BSE-3B",
+   "program": "BSE",
+   "code": "CSC270",
+   "title": "Database Systems",
+   "teacher": "Ms. Saadia Maryam",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BSE-3B",
+   "program": "BSE",
+   "code": "CSC270",
+   "title": "Database Systems",
+   "teacher": "Ms. Nazish Bashir",
+   "kind": "lab",
+   "sessions": 1
+  },
+  {
+   "section": "BSE-3B",
+   "program": "BSE",
+   "code": "CSC211",
+   "title": "Data Structures",
+   "teacher": "Mr. Atique Ahmed Zafar",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BSE-3B",
+   "program": "BSE",
+   "code": "CSC211",
+   "title": "Data Structures",
+   "teacher": "Mr. Zahid Anwar",
+   "kind": "lab",
+   "sessions": 1
+  },
+  {
+   "section": "BSE-3B",
+   "program": "BSE",
+   "code": "EEE240",
+   "title": "Fundamentals of Digital Logic Design",
+   "teacher": "Ch Afaq",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BSE-3B",
+   "program": "BSE",
+   "code": "CSC291",
+   "title": "Software Engineering",
+   "teacher": "Ms. Lailma Javed",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BSE-3B",
+   "program": "BSE",
+   "code": "MTH104",
+   "title": "Calculus and Analytic Geometry",
+   "teacher": "Prof. Dr. Shumaila Javeed",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BSE-3B",
+   "program": "BSE",
+   "code": "HUM101",
+   "title": "Understanding Quran",
+   "teacher": "(0 0)",
+   "kind": "theory",
+   "sessions": 1
+  },
+  {
+   "section": "BAI-3",
+   "program": "BAI",
+   "code": "CSC270",
+   "title": "Database Systems",
+   "teacher": "Mr. Mohammad Harris",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BAI-3",
+   "program": "BAI",
+   "code": "CSC270",
+   "title": "Database Systems",
+   "teacher": "Mr. Mohammad Harris",
+   "kind": "lab",
+   "sessions": 1
+  },
+  {
+   "section": "BAI-3",
+   "program": "BAI",
+   "code": "CSC211",
+   "title": "Data Structures",
+   "teacher": "Dr. Samera Batool",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BAI-3",
+   "program": "BAI",
+   "code": "CSC211",
+   "title": "Data Structures",
+   "teacher": "Mr. Jamal LAMARANA JALLOW",
+   "kind": "lab",
+   "sessions": 1
+  },
+  {
+   "section": "BAI-3",
+   "program": "BAI",
+   "code": "EEE240",
+   "title": "Fundamentals of Digital Logic Design",
+   "teacher": "Mr. Tahir Khan",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BAI-3",
+   "program": "BAI",
+   "code": "EEE240",
+   "title": "Fundamentals of Digital Logic Design",
+   "teacher": "Prof. Dr. Tariq Bashir",
+   "kind": "lab",
+   "sessions": 1
+  },
+  {
+   "section": "BAI-3",
+   "program": "BAI",
+   "code": "CSC291",
+   "title": "Software Engineering",
+   "teacher": "Dr. Javed Iqbal",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BAI-3",
+   "program": "BAI",
+   "code": "MTH104",
+   "title": "Calculus and Analytic Geometry",
+   "teacher": "Dr. Shagufta Yasmin",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BDS-3",
+   "program": "BDS",
+   "code": "CSC270",
+   "title": "Database Systems",
+   "teacher": "Dr. Nusrat Shaheen",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BDS-3",
+   "program": "BDS",
+   "code": "CSC270",
+   "title": "Database Systems",
+   "teacher": "Ms. Nazish Bashir",
+   "kind": "lab",
+   "sessions": 1
+  },
+  {
+   "section": "BDS-3",
+   "program": "BDS",
+   "code": "CSC211",
+   "title": "Data Structures",
+   "teacher": "Atique Ahmed Zafar",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BDS-3",
+   "program": "BDS",
+   "code": "CSC211",
+   "title": "Data Structures",
+   "teacher": "Jamal LAMARANA JALLOW",
+   "kind": "lab",
+   "sessions": 1
+  },
+  {
+   "section": "BDS-3",
+   "program": "BDS",
+   "code": "EEE240",
+   "title": "Fundamentals of Digital Logic Design",
+   "teacher": "Prof. Dr. Ahmed Naseem Alvi",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BDS-3",
+   "program": "BDS",
+   "code": "EEE240",
+   "title": "Fundamentals of Digital Logic Design",
+   "teacher": "Mr. Muhammad Ali",
+   "kind": "lab",
+   "sessions": 1
+  },
+  {
+   "section": "BDS-3",
+   "program": "BDS",
+   "code": "DSC293",
+   "title": "Data Science Fundamentals",
+   "teacher": "Dr. Javed Iqbal",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BDS-3",
+   "program": "BDS",
+   "code": "DSC293",
+   "title": "Data Science Fundamentals",
+   "teacher": "Dr. Javed Iqbal",
+   "kind": "lab",
+   "sessions": 1
+  },
+  {
+   "section": "BDS-3",
+   "program": "BDS",
+   "code": "MTH104",
+   "title": "Calculus and Analytic Geometry",
+   "teacher": "Dr. Fawad Ali",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BDS-3",
+   "program": "BDS",
+   "code": "HUM101",
+   "title": "Understanding Quran Online Classes",
+   "teacher": "(0 0)",
+   "kind": "theory",
+   "sessions": 1
+  },
+  {
+   "section": "BCT-3",
+   "program": "BCT",
+   "code": "CSC270",
+   "title": "Database Systems",
+   "teacher": "Ms. Saadia Maryam",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BCT-3",
+   "program": "BCT",
+   "code": "CSC270",
+   "title": "Database Systems",
+   "teacher": "Ms. Saadia Maryam",
+   "kind": "lab",
+   "sessions": 1
+  },
+  {
+   "section": "BCT-3",
+   "program": "BCT",
+   "code": "CSC211",
+   "title": "Data Structures",
+   "teacher": "Mr. Atique Ahmed Zafar",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BCT-3",
+   "program": "BCT",
+   "code": "CSC232",
+   "title": "Information Security",
+   "teacher": "Ms. Haseena Kainat",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BCT-3",
+   "program": "BCT",
+   "code": "CSC232",
+   "title": "Information Security",
+   "teacher": "Dr. Tehsin Kanwal",
+   "kind": "lab",
+   "sessions": 1
+  },
+  {
+   "section": "BCT-3",
+   "program": "BCT",
+   "code": "CSC291",
+   "title": "Software Engineering",
+   "teacher": "Mr. Anwar Shaukat",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BCT-3",
+   "program": "BCT",
+   "code": "MTH104",
+   "title": "Calculus and Analytic Geometry",
+   "teacher": "Dr. Zahoor Shah",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BCT-3",
+   "program": "BCT",
+   "code": "HUM141",
+   "title": "Seerah of Holy Prophet S.A.W. Online Classes",
+   "teacher": "(0 0)",
+   "kind": "theory",
+   "sessions": 1
+  },
+  {
+   "section": "BCS-4A",
+   "program": "BCS",
+   "code": "CSC316",
+   "title": "Advanced Database Systems",
+   "teacher": "Dr. Basit Raza",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BCS-4A",
+   "program": "BCS",
+   "code": "CSC316",
+   "title": "Advanced Database Systems",
+   "teacher": "Dr. Basit Raza",
+   "kind": "lab",
+   "sessions": 1
+  },
+  {
+   "section": "BCS-4A",
+   "program": "BCS",
+   "code": "CSC232",
+   "title": "Information Security",
+   "teacher": "Ms. Haseena Kainat",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BCS-4A",
+   "program": "BCS",
+   "code": "CSC262",
+   "title": "Artificial Intelligence",
+   "teacher": "Mr. Umar Nauman",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BCS-4A",
+   "program": "BCS",
+   "code": "CSC262",
+   "title": "Artificial Intelligence",
+   "teacher": "Dr. Rasool Bukhsh",
+   "kind": "lab",
+   "sessions": 1
+  },
+  {
+   "section": "BCS-4A",
+   "program": "BCS",
+   "code": "CSC417",
+   "title": "E-Commerce and Digital Marketing",
+   "teacher": "Mr. Omer Vikas",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BCS-4A",
+   "program": "BCS",
+   "code": "CSC417",
+   "title": "E-Commerce and Digital Marketing",
+   "teacher": "Mr. Omer Vikas",
+   "kind": "lab",
+   "sessions": 1
+  },
+  {
+   "section": "BCS-4A",
+   "program": "BCS",
+   "code": "MTH262",
+   "title": "Statistics and Probability Theory",
+   "teacher": "Dr. Aamna Nazir",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BCS-4B",
+   "program": "BCS",
+   "code": "CSC316",
+   "title": "Advanced Database Systems",
+   "teacher": "Dr. Basit Raza",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BCS-4B",
+   "program": "BCS",
+   "code": "CSC232",
+   "title": "Information Security",
+   "teacher": "Ms. Haseena Kainat",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BCS-4B",
+   "program": "BCS",
+   "code": "CSC262",
+   "title": "Artificial Intelligence",
+   "teacher": "Dr. Rasool Bukhsh",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BCS-4B",
+   "program": "BCS",
+   "code": "CSC262",
+   "title": "Artificial Intelligence",
+   "teacher": "Dr. Rasool Bukhsh",
+   "kind": "lab",
+   "sessions": 1
+  },
+  {
+   "section": "BCS-4B",
+   "program": "BCS",
+   "code": "CSC417",
+   "title": "E-Commerce and Digital Marketing",
+   "teacher": "Mr. Omer Vikas",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BCS-4B",
+   "program": "BCS",
+   "code": "CSC210",
+   "title": "Professional Practices",
+   "teacher": "Mr. Umar Sheraz",
+   "kind": "theory",
+   "sessions": 1
+  },
+  {
+   "section": "BCS-4B",
+   "program": "BCS",
+   "code": "MTH262",
+   "title": "Statistics and Probability Theory",
+   "teacher": "Ms. Lubna Waqar",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BSE-4",
+   "program": "BSE",
+   "code": "CSC232",
+   "title": "Information Security",
+   "teacher": "Ms. Sara Ali",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BSE-4",
+   "program": "BSE",
+   "code": "CSC262",
+   "title": "Artificial Intelligence",
+   "teacher": "Mr. Waqas Ali",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BSE-4",
+   "program": "BSE",
+   "code": "CSC262",
+   "title": "Artificial Intelligence",
+   "teacher": "Mr. Waqas Ali",
+   "kind": "lab",
+   "sessions": 1
+  },
+  {
+   "section": "BSE-4",
+   "program": "BSE",
+   "code": "CSC417",
+   "title": "E-Commerce and Digital Marketing",
+   "teacher": "Mr. Khurram Iqbal",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BSE-4",
+   "program": "BSE",
+   "code": "CSC417",
+   "title": "E-Commerce and Digital Marketing",
+   "teacher": "Mr. Khurram Iqbal",
+   "kind": "lab",
+   "sessions": 1
+  },
+  {
+   "section": "BSE-4",
+   "program": "BSE",
+   "code": "CSE305",
+   "title": "Software Requirement Engineering",
+   "teacher": "Mr. Atique Ahmed Zafar",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BSE-4",
+   "program": "BSE",
+   "code": "CSC210",
+   "title": "Professional Practices",
+   "teacher": "Ms. Sana Nasir",
+   "kind": "theory",
+   "sessions": 1
+  },
+  {
+   "section": "BSE-4",
+   "program": "BSE",
+   "code": "MTH262",
+   "title": "Statistics and Probability Theory",
+   "teacher": "Syed Ali Taqi",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BAI-4",
+   "program": "BAI",
+   "code": "CSC232",
+   "title": "Information Security",
+   "teacher": "Ms. Haseena Kainat",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BAI-4",
+   "program": "BAI",
+   "code": "CSC262",
+   "title": "Artificial Intelligence",
+   "teacher": "Mr. Umar Nauman",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BAI-4",
+   "program": "BAI",
+   "code": "CSC262",
+   "title": "Artificial Intelligence",
+   "teacher": "Mr. Umar Nauman",
+   "kind": "lab",
+   "sessions": 1
+  },
+  {
+   "section": "BAI-4",
+   "program": "BAI",
+   "code": "AIC354",
+   "title": "Machine Learning Fundamentals",
+   "teacher": "Dr. Usman Yaseen",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BAI-4",
+   "program": "BAI",
+   "code": "CSC417",
+   "title": "E-Commerce and Digital Marketing",
+   "teacher": "Mr. Khurram Iqbal",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BAI-4",
+   "program": "BAI",
+   "code": "CSC210",
+   "title": "Professional Practices",
+   "teacher": "Mr. Umar Sheraz",
+   "kind": "theory",
+   "sessions": 1
+  },
+  {
+   "section": "BAI-4",
+   "program": "BAI",
+   "code": "MTH262",
+   "title": "Statistics and Probability Theory",
+   "teacher": "Ms. Mudassirah Bibi",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BDS-4",
+   "program": "BDS",
+   "code": "DSC306",
+   "title": "Data Mining",
+   "teacher": "Dr. Mariam Akbar",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BDS-4",
+   "program": "BDS",
+   "code": "DSC306",
+   "title": "Data Mining",
+   "teacher": "Dr. Mariam Akbar",
+   "kind": "lab",
+   "sessions": 1
+  },
+  {
+   "section": "BDS-4",
+   "program": "BDS",
+   "code": "CSC262",
+   "title": "Artificial Intelligence",
+   "teacher": "Ms. Farah Saeed",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BDS-4",
+   "program": "BDS",
+   "code": "CSC262",
+   "title": "Artificial Intelligence",
+   "teacher": "Ms. Farah Saeed",
+   "kind": "lab",
+   "sessions": 1
+  },
+  {
+   "section": "BDS-4",
+   "program": "BDS",
+   "code": "CSC417",
+   "title": "E-Commerce and Digital Marketing",
+   "teacher": "Mr. Khurram Iqbal",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BDS-4",
+   "program": "BDS",
+   "code": "AIC354",
+   "title": "Machine Learning Fundamentals",
+   "teacher": "Ms. Shafaq Rasheed",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BDS-4",
+   "program": "BDS",
+   "code": "CSC210",
+   "title": "Professional Practices",
+   "teacher": "Mr. Omer Vikas",
+   "kind": "theory",
+   "sessions": 1
+  },
+  {
+   "section": "BDS-4",
+   "program": "BDS",
+   "code": "MTH262",
+   "title": "Statistics and Probability Theory",
+   "teacher": "Ms. Mudassirah Bibi",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BCT-4",
+   "program": "BCT",
+   "code": "CSC275",
+   "title": "Computer Networks",
+   "teacher": "Ms. Shafaq Rasheed",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BCT-4",
+   "program": "BCT",
+   "code": "CSC262",
+   "title": "Artificial Intelligence",
+   "teacher": "Ms. Farah Saeed",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BCT-4",
+   "program": "BCT",
+   "code": "CSC262",
+   "title": "Artificial Intelligence",
+   "teacher": "Ms. Farah Saeed",
+   "kind": "lab",
+   "sessions": 1
+  },
+  {
+   "section": "BCT-4",
+   "program": "BCT",
+   "code": "CSC417",
+   "title": "E-Commerce and Digital Marketing",
+   "teacher": "Saadia Maryam",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BCT-4",
+   "program": "BCT",
+   "code": "CYC205",
+   "title": "Introduction to Cyber Security",
+   "teacher": "Dr. Tehsin Kanwal",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BCT-4",
+   "program": "BCT",
+   "code": "EEE240",
+   "title": "Fundamentals of Digital Logic Design",
+   "teacher": "Dr. Irfan Latif",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BCT-4",
+   "program": "BCT",
+   "code": "CSC210",
+   "title": "Professional Practices",
+   "teacher": "Mr. Omer Vikas",
+   "kind": "theory",
+   "sessions": 1
+  },
+  {
+   "section": "BCS-5A",
+   "program": "BCS",
+   "code": "MTH105",
+   "title": "Multivariable Calculus",
+   "teacher": "Prof. Dr. Bilal Ashraf",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BCS-5A",
+   "program": "BCS",
+   "code": "CSC301",
+   "title": "Design and Analysis of Algorithms",
+   "teacher": "Ms. Samiya Abdul Wahid",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BCS-5B",
+   "program": "BCS",
+   "code": "MTH105",
+   "title": "Multivariable Calculus",
+   "teacher": "Prof. Dr. Bilal Ashraf",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BCS-5B",
+   "program": "BCS",
+   "code": "CSC301",
+   "title": "Design and Analysis of Algorithms",
+   "teacher": "Mr. Tanveer Ahmed",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BDS-5",
+   "program": "BDS",
+   "code": "CSC323",
+   "title": "Operating Systems",
+   "teacher": "Ms. Zahida Walayat",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BDS-5",
+   "program": "BDS",
+   "code": "CSC323",
+   "title": "Operating Systems",
+   "teacher": "Ms. Zahida Walayat",
+   "kind": "lab",
+   "sessions": 1
+  },
+  {
+   "section": "BDS-5",
+   "program": "BDS",
+   "code": "CSC336",
+   "title": "Web Technologies",
+   "teacher": "Mr. Haseeb ur Rehman",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BDS-5",
+   "program": "BDS",
+   "code": "CSC336",
+   "title": "Web Technologies",
+   "teacher": "Mr. Haseeb ur Rehman",
+   "kind": "lab",
+   "sessions": 1
+  },
+  {
+   "section": "BDS-5",
+   "program": "BDS",
+   "code": "CSC232",
+   "title": "Information Security",
+   "teacher": "Ms. Ayesha Hussain",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BDS-5",
+   "program": "BDS",
+   "code": "DSC300",
+   "title": "Statistical Methods in Data Science",
+   "teacher": "Dr. Basharat Mehmood",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BDS-5",
+   "program": "BDS",
+   "code": "CSC291",
+   "title": "Software Engineering",
+   "teacher": "Dr. Uzair Iqbal Junjua",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BDS-5",
+   "program": "BDS",
+   "code": "MTH105",
+   "title": "Multivariable Calculus",
+   "teacher": "Dr. Manshoor Ahmed",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BDS-5",
+   "program": "BDS",
+   "code": "HUM101",
+   "title": "Understandig Quran Online Classes",
+   "teacher": "(0,0)",
+   "kind": "theory",
+   "sessions": 1
+  },
+  {
+   "section": "BCT-5",
+   "program": "BCT",
+   "code": "CSC323",
+   "title": "Operating Systems",
+   "teacher": "Hafiza Sundas",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BCT-5",
+   "program": "BCT",
+   "code": "CSC323",
+   "title": "Operating Systems",
+   "teacher": "Hafiza Sundas",
+   "kind": "lab",
+   "sessions": 1
+  },
+  {
+   "section": "BCT-5",
+   "program": "BCT",
+   "code": "CYC303",
+   "title": "Digital Forensics",
+   "teacher": "Dr. Tehsin Kanwal",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BCT-5",
+   "program": "BCT",
+   "code": "CYC303",
+   "title": "Digital Forensics",
+   "teacher": "Dr. Tehsin Kanwal",
+   "kind": "lab",
+   "sessions": 1
+  },
+  {
+   "section": "BCT-5",
+   "program": "BCT",
+   "code": "CYC365",
+   "title": "Network Security",
+   "teacher": "Dr. Farhana Jabeen",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BCT-5",
+   "program": "BCT",
+   "code": "CYC365",
+   "title": "Network Security",
+   "teacher": "Dr. Farhana Jabeen",
+   "kind": "lab",
+   "sessions": 1
+  },
+  {
+   "section": "BCT-5",
+   "program": "BCT",
+   "code": "CYC350",
+   "title": "Topics in Cyber Security I (Web Technologies)",
+   "teacher": "Mr. Muhammad Rashid Mukhtar",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BCT-5",
+   "program": "BCT",
+   "code": "CSC301",
+   "title": "Design and Analysis of Algorithms",
+   "teacher": "Hilal Jaan",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BCT-5",
+   "program": "BCT",
+   "code": "MTH105",
+   "title": "Multivariable Calculus",
+   "teacher": "Dr. Manshoor Ahmed",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BCS-6A",
+   "program": "BCS",
+   "code": "MTH231",
+   "title": "Linear Algebra",
+   "teacher": "Prof. Dr. Shams ul Islam",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BDS-6",
+   "program": "BDS",
+   "code": "CSC275",
+   "title": "Computer Networks",
+   "teacher": "Mr. Muhammad Ahsan",
+   "kind": "lab",
+   "sessions": 1
+  },
+  {
+   "section": "BDS-6",
+   "program": "BDS",
+   "code": "DSC354",
+   "title": "Data Warehousing and Business Intelligence",
+   "teacher": "Dr. Nusrat Shaheen",
+   "kind": "lab",
+   "sessions": 1
+  },
+  {
+   "section": "BDS-6",
+   "program": "BDS",
+   "code": "DSC327",
+   "title": "Data Visualization Techniques",
+   "teacher": "Dr. Sheneela Naz",
+   "kind": "lab",
+   "sessions": 1
+  },
+  {
+   "section": "BDS-6",
+   "program": "BDS",
+   "code": "AIC365",
+   "title": "Natural Language Processing",
+   "teacher": "Zaeem Akbar",
+   "kind": "lab",
+   "sessions": 1
+  },
+  {
+   "section": "BDS-7",
+   "program": "BDS",
+   "code": "CSC418",
+   "title": "DevOps for Cloud Computing",
+   "teacher": "Mr. Qasim Malik",
+   "kind": "lab",
+   "sessions": 1
+  },
+  {
+   "section": "BDS-7",
+   "program": "BDS",
+   "code": "CSC325",
+   "title": "Computer Organization and Assembly language",
+   "teacher": "Ms. Memoona Javed",
+   "kind": "lab",
+   "sessions": 1
+  },
+  {
+   "section": "BCS-8",
+   "program": "BCS",
+   "code": "ECO484",
+   "title": "Project Planning and Monitoring",
+   "teacher": "Mr. Abeer Farooq",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BCS-8",
+   "program": "BCS",
+   "code": "HUM430",
+   "title": "French",
+   "teacher": "Mr. Sadan Ali",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BCS-8",
+   "program": "BCS",
+   "code": "HUM434",
+   "title": "Chinese",
+   "teacher": "(3 0)",
+   "kind": "theory",
+   "sessions": 2
+  },
+  {
+   "section": "BCT-8",
+   "program": "BCT",
+   "code": "MTH262",
+   "title": "Statistics and Probability Theory",
+   "teacher": "Dr. Aamna Nazir",
+   "kind": "theory",
+   "sessions": 2
+  }
+ ]
+}
