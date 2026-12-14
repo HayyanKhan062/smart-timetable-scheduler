@@ -12,10 +12,12 @@ const SUBJECT_COLORS = [
 ];
 
 const state = {
-  data: null, sessions: [], assignment: null, view: "section",
+  data: null, officialData: null, customModel: null,
+  datasetName: "Official Fall 2026 dataset",
+  sessions: [], assignment: null, view: "section",
   program: "BCS", section: "BCS-4B", teacher: "", room: "",
-  unavailable: {}, unavailableDays: new Set(), running: false,
-  chartBest: [], chartAvg: [],
+  unavailable: {}, baseUnavailable: {}, unavailableDays: new Set(),
+  running: false, chartBest: [], chartAvg: [], chartGenerations: 30,
 };
 
 const $ = id => document.getElementById(id);
@@ -47,7 +49,7 @@ async function init() {
   try {
     res = await fetch("department.json");
     if (!res.ok) throw new Error("HTTP " + res.status);
-    state.data = await res.json();
+    state.officialData = await res.json();
   } catch (err) {
     setStatus("Data failed to load", "");
     $("verdict").textContent = "Department data could not be loaded (" +
@@ -55,11 +57,109 @@ async function init() {
     $("gridSubtitle").textContent = "Data failed to load.";
     return;
   }
+  bindControlsOnce();
+  // A custom dataset saved in this browser becomes active on load;
+  // otherwise the official Fall 2026 dataset is used.
+  const saved = window.AdminModule ? AdminModule.loadActiveModel() : null;
+  applyDataset(saved);
+  if (window.AdminModule) AdminModule.initUI();
+  // Auto-run once so the first screen is a finished product, not a form.
+  runSolver();
+}
+
+/* Switch the active dataset: null means the official Fall 2026 data,
+   a model object means a custom semester built in the admin panel. */
+function applyDataset(model) {
+  state.customModel = model || null;
+  if (model && window.AdminModule) {
+    state.data = AdminModule.toSolverData(model);
+    state.datasetName = model.name + " (" + model.semester + ")";
+    state.baseUnavailable = AdminModule.baseUnavailable(model);
+  } else {
+    state.data = state.officialData;
+    state.datasetName = "Official Fall 2026 dataset";
+    state.baseUnavailable = {};
+  }
   state.sessions = TimetableSolver.buildSessions(state.data.courses);
-  buildControls();
+  state.assignment = null;
+  state.unavailable = {};
+  state.unavailableDays.clear();
+  document.querySelectorAll(".day-chip").forEach(c => c.classList.remove("active"));
+  $("unavailableNote").textContent = "";
+  const programs = programList();
+  if (!programs.includes(state.program)) state.program = programs[0] || "";
+  const sections = sectionsOf(state.program);
+  if (!sections.includes(state.section)) {
+    state.section = sections.includes("BCS-4B") ? "BCS-4B" : (sections[0] || "");
+  }
+  populateControls();
+  const label = $("datasetLabel");
+  if (label) label.textContent = state.datasetName + " · " +
+    state.data.sections.length + " sections · " + state.sessions.length + " sessions";
+  const footer = $("footerNote");
+  if (footer) footer.textContent = "CSC262 Artificial Intelligence semester final project. Active dataset: " +
+    state.datasetName + ". Python reference solver and browser mirror share one algorithm design.";
   renderGrid();
+}
+
+function programList() {
+  if (state.data.programs && state.data.programs.length) return state.data.programs;
+  return [...new Set(state.data.sections.map(s => s.split("-")[0]))];
+}
+
+function sectionsOf(program) {
+  const map = state.data.section_programs || {};
+  return state.data.sections.filter(s =>
+    (map[s] || s.split("-")[0]) === program);
+}
+
+function mergedUnavailable() {
+  const merged = {};
+  for (const source of [state.baseUnavailable, state.unavailable]) {
+    for (const [teacher, slots] of Object.entries(source)) {
+      if (!merged[teacher]) merged[teacher] = new Set();
+      slots.forEach(slot => merged[teacher].add(slot));
+    }
+  }
+  return merged;
+}
+
+function populateControls() {
+  const programs = programList();
+  const counts = {};
+  programs.forEach(p => counts[p] = sectionsOf(p).length);
+  $("scopeGrid").innerHTML = programs.length ? programs.map(p =>
+    `<div class="scope-chip${p === state.program ? " active" : ""}" data-program="${esc(p)}" role="button" tabindex="0">
+       <strong>${esc(p)}</strong><span>${counts[p]} sections</span></div>`).join("")
+    : '<p class="card-sub">No sections yet. Add them in Customize.</p>';
+  document.querySelectorAll(".scope-chip").forEach(chip => {
+    const pick = () => { state.program = chip.dataset.program; syncSelectors(); renderGrid(); };
+    chip.addEventListener("click", pick);
+    chip.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } });
+  });
+  $("programSelect").innerHTML = programs.map(p => `<option>${esc(p)}</option>`).join("");
+  $("programSelect").value = state.program;
+  const teachers = [...new Set(state.sessions.map(s => s.teacher))].sort();
+  $("teacherSelect").innerHTML = teachers.length
+    ? teachers.map(t => `<option>${esc(t)}</option>`).join("")
+    : "<option>No teachers yet</option>";
+  if (!teachers.includes(state.teacher)) {
+    state.teacher = teachers.includes("Haseena Kainat") ? "Haseena Kainat" : (teachers[0] || "");
+  }
+  $("teacherSelect").value = state.teacher;
+  const rooms = [...state.data.lecture_rooms, ...state.data.lab_rooms];
+  $("roomSelect").innerHTML = rooms.length
+    ? rooms.map(r => `<option>${esc(r)}</option>`).join("")
+    : "<option>No rooms yet</option>";
+  if (!rooms.includes(state.room)) state.room = rooms.includes("CL-10") ? "CL-10" : (rooms[0] || "");
+  $("roomSelect").value = state.room;
+  syncSelectors();
+}
+
+function bindControlsOnce() {
   $("generateBtn").addEventListener("click", () => runSolver());
   $("printBtn").addEventListener("click", () => window.print());
+  $("exportCsvBtn").addEventListener("click", exportTimetableCsv);
   $("themeToggle").addEventListener("click", toggleTheme);
   document.querySelectorAll(".segment").forEach(btn =>
     btn.addEventListener("click", () => {
@@ -70,46 +170,16 @@ async function init() {
       state.view = btn.dataset.view;
       renderGrid();
     }));
-  // Auto-run once so the first screen is a finished product, not a form.
-  runSolver();
-}
-
-function buildControls() {
-  const programs = [...new Set(state.data.sections.map(s => s.split("-")[0]))];
-  const counts = {};
-  state.data.sections.forEach(s => {
-    const p = s.split("-")[0]; counts[p] = (counts[p] || 0) + 1;
-  });
-  $("scopeGrid").innerHTML = programs.map(p =>
-    `<div class="scope-chip${p === state.program ? " active" : ""}" data-program="${p}" role="button" tabindex="0">
-       <strong>${p}</strong><span>${counts[p]} sections</span></div>`).join("");
-  document.querySelectorAll(".scope-chip").forEach(chip => {
-    const pick = () => { state.program = chip.dataset.program; syncSelectors(); renderGrid(); };
-    chip.addEventListener("click", pick);
-    chip.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } });
-  });
-  $("programSelect").innerHTML = programs.map(p => `<option>${p}</option>`).join("");
-  $("programSelect").value = state.program;
   $("programSelect").addEventListener("change", e => {
     state.program = e.target.value; syncSelectors(); renderGrid();
   });
   $("sectionSelect").addEventListener("change", e => {
     state.section = e.target.value; renderGrid();
   });
-  // Canonical teacher identities from sessions: the raw timetable lists
-  // some teachers under title variants, which are one person.
-  const teachers = [...new Set(state.sessions.map(s => s.teacher))].sort();
-  $("teacherSelect").innerHTML = teachers.map(t => `<option>${esc(t)}</option>`).join("");
-  state.teacher = teachers.includes("Haseena Kainat") ? "Haseena Kainat" : teachers[0];
-  $("teacherSelect").value = state.teacher;
   $("teacherSelect").addEventListener("change", e => {
     state.teacher = e.target.value;
     if (state.view === "teacher") renderGrid();
   });
-  const rooms = [...state.data.lecture_rooms, ...state.data.lab_rooms];
-  $("roomSelect").innerHTML = rooms.map(r => `<option>${esc(r)}</option>`).join("");
-  state.room = rooms.includes("CL-10") ? "CL-10" : rooms[0];
-  $("roomSelect").value = state.room;
   $("roomSelect").addEventListener("change", e => {
     state.room = e.target.value;
     if (state.view === "room") renderGrid();
@@ -125,7 +195,7 @@ function buildControls() {
     }));
   $("applyUnavailable").addEventListener("click", () => {
     state.unavailable = {};
-    if (state.unavailableDays.size) {
+    if (state.unavailableDays.size && state.teacher) {
       const blocked = new Set();
       state.unavailableDays.forEach(d => { for (let p = 0; p < 6; p++) blocked.add(d + ":" + p); });
       state.unavailable[state.teacher] = blocked;
@@ -144,15 +214,41 @@ function buildControls() {
     $("unavailableNote").textContent = "";
     if (wasActive) runSolver();
   });
-  syncSelectors();
+}
+
+function exportTimetableCsv() {
+  if (!state.assignment || !state.assignment.size) {
+    setStatus("Nothing to export", "");
+    $("verdict").textContent = "Generate a timetable first, then export it as CSV.";
+    return;
+  }
+  const byId = new Map(state.sessions.map(s => [s.id, s]));
+  const endTime = start => PERIODS[start + 1] || "17:30";
+  const rows = [["section", "course_code", "course_title", "kind", "teacher", "day", "start", "end", "room"]];
+  const sorted = [...state.assignment.entries()]
+    .map(([sid, slot]) => ({ s: byId.get(sid), slot }))
+    .sort((a, b) => a.s.section.localeCompare(b.s.section) || a.slot[0] - b.slot[0] || a.slot[1] - b.slot[1]);
+  for (const { s, slot } of sorted) {
+    rows.push([s.section, s.code, s.title, s.kind, s.teacher, DAYS[slot[0]],
+               PERIODS[slot[1]], endTime(slot[1] + s.duration - 1), slot[2]]);
+  }
+  const csv = rows.map(r => r.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(",")).join("\n");
+  const blob = new Blob([csv], { type: "text/csv" });
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = "timetable-" + state.datasetName.replace(/[^a-z0-9]+/gi, "-").toLowerCase() + ".csv";
+  link.click();
+  URL.revokeObjectURL(link.href);
 }
 
 function syncSelectors() {
   document.querySelectorAll(".scope-chip").forEach(c =>
     c.classList.toggle("active", c.dataset.program === state.program));
   $("programSelect").value = state.program;
-  const sections = state.data.sections.filter(s => s.startsWith(state.program + "-"));
-  $("sectionSelect").innerHTML = sections.map(s => `<option>${s}</option>`).join("");
+  const sections = sectionsOf(state.program);
+  $("sectionSelect").innerHTML = sections.length
+    ? sections.map(s => `<option>${esc(s)}</option>`).join("")
+    : "<option>No sections yet</option>";
   if (!sections.includes(state.section)) state.section = sections[0];
   $("sectionSelect").value = state.section;
 }
@@ -164,6 +260,20 @@ function setStatus(text, mode) {
 
 async function runSolver() {
   if (state.running || !state.data) return;
+  if (window.AdminModule) {
+    const problems = AdminModule.validateActive(state.customModel, state.sessions, state.data);
+    if (problems.errors.length) {
+      setStatus("Data incomplete", "");
+      $("verdict").textContent = problems.errors[0];
+      $("verdict").className = "verdict";
+      return;
+    }
+  }
+  if (!state.sessions.length) {
+    setStatus("No courses", "");
+    $("verdict").textContent = "This dataset has no courses yet. Open Customize to add sections, teachers and courses, or reset to the official dataset.";
+    return;
+  }
   state.running = true;
   const btn = $("generateBtn");
   btn.disabled = true;
@@ -173,7 +283,8 @@ async function runSolver() {
   await new Promise(r => setTimeout(r, 60));
 
   const started = performance.now();
-  const csp = TimetableSolver.solveCSP(state.sessions, state.data, state.unavailable, 42);
+  const unavailable = mergedUnavailable();
+  const csp = TimetableSolver.solveCSP(state.sessions, state.data, unavailable, 42);
   if (!csp.assignment) {
     setStatus("No solution", "");
     $("verdict").textContent = csp.reason ||
@@ -190,14 +301,16 @@ async function runSolver() {
   setStatus("Evolving", "busy");
   state.chartBest = []; state.chartAvg = [];
 
+  const generations = state.sessions.length < 80 ? 15 : 30;
+  state.chartGenerations = generations;
   const ga = await TimetableSolver.evolve(
-    state.sessions, state.data, state.unavailable, csp.assignment,
-    { generations: 30, population: 20 },
+    state.sessions, state.data, unavailable, csp.assignment,
+    { generations, population: state.sessions.length < 80 ? 12 : 20 },
     (gen, best) => {
       state.chartBest.push(best);
       $("genBadge").textContent = "Generation " + gen;
       $("generateLabel").textContent = "Evolving, generation " + gen;
-      $("progressBar").style.width = (38 + gen / 30 * 58) + "%";
+      $("progressBar").style.width = (38 + gen / generations * 58) + "%";
       drawChart();
     });
   state.chartAvg = ga.avgHistory;
@@ -219,7 +332,7 @@ function updateStats(csp, ga, started) {
   const clashes = TimetableSolver.countClashes(state.sessions, state.assignment);
   animateValue($("kpiClashes"), clashes, v => Math.round(v));
   $("kpiClashesNote").textContent = clashes === 0
-    ? "Verified clash free, all programmes" : "Hard constraint violations remain";
+    ? "Verified clash free: " + state.datasetName : "Hard constraint violations remain";
   $("kpiClashesNote").className = "kpi-note" + (clashes === 0 ? " good" : "");
   animateValue($("kpiFitness"), fit.score, v => v.toFixed(1));
   $("kpiFitnessNote").textContent = ga
@@ -228,7 +341,7 @@ function updateStats(csp, ga, started) {
   animateValue($("kpiGaps"), fit.sectionGaps, v => Math.round(v));
   const roomSlots = (state.data.lecture_rooms.length + state.data.lab_rooms.length) * 36;
   const used = state.sessions.reduce((a, s) => a + s.duration, 0);
-  animateValue($("kpiRooms"), used / roomSlots * 100, v => v.toFixed(1) + "%");
+  animateValue($("kpiRooms"), roomSlots ? used / roomSlots * 100 : 0, v => v.toFixed(1) + "%");
   $("kpiRoomsNote").textContent =
     state.data.lecture_rooms.length + " lecture rooms, " +
     state.data.lab_rooms.length + " labs, Mon to Sat";
@@ -253,7 +366,7 @@ function updateStats(csp, ga, started) {
   if (ga && clashes === 0) {
     verdict.textContent = "Clash free department timetable. Fitness " +
       ga.initialFitness.toFixed(1) + " to " + ga.finalFitness.toFixed(1) +
-      " after 30 generations and local search.";
+      " after " + state.chartGenerations + " generations and local search.";
     verdict.className = "verdict ok";
     $("chartSubtitle").textContent =
       "Best fitness held clash free while the population average climbed toward it.";
@@ -276,9 +389,9 @@ function visibleSessions() {
 
 function renderGrid() {
   if (state.view === "room" && !state.room) state.room = "CL-10";
-  const title = state.view === "section" ? state.section + " timetable"
-    : state.view === "teacher" ? state.teacher
-    : "Room " + state.room;
+  const title = state.view === "section" ? (state.section || "No section") + " timetable"
+    : state.view === "teacher" ? (state.teacher || "No teacher")
+    : "Room " + (state.room || "none");
   $("gridTitle").textContent = title;
   const rows = visibleSessions();
   $("gridSubtitle").textContent = state.assignment
@@ -331,7 +444,7 @@ function drawChart(final) {
   const min = Math.min(...all), max = Math.max(...all);
   const pad = (max - min) * 0.12 || 10;
   const W = 640, H = 240, L = 54, R = 14, T = 16, B = 30;
-  const x = i => L + i / 30 * (W - L - R);
+  const x = i => L + i / Math.max(state.chartGenerations, 1) * (W - L - R);
   const y = v => T + (max + pad - v) / (max - min + pad * 2) * (H - T - B);
   const line = series => series.map((v, i) => (i ? "L" : "M") + x(i).toFixed(1) + " " + y(v).toFixed(1)).join(" ");
   let grid = "";
@@ -344,7 +457,7 @@ function drawChart(final) {
   svg.innerHTML = `
     <g color="var(--muted)">${grid}
       <text x="${L}" y="${H - 8}" font-size="11" fill="currentColor" opacity="0.55">Generation 0</text>
-      <text x="${W - R}" y="${H - 8}" text-anchor="end" font-size="11" fill="currentColor" opacity="0.55">30</text>
+      <text x="${W - R}" y="${H - 8}" text-anchor="end" font-size="11" fill="currentColor" opacity="0.55">${state.chartGenerations}</text>
     </g>
     <path d="${area}" fill="var(--accent)" opacity="0.1"/>
     ${avg.length ? `<path d="${line(avg)}" fill="none" stroke="#9AB8A6" stroke-width="2" stroke-linejoin="round"/>` : ""}
@@ -360,4 +473,8 @@ function toggleTheme() {
   drawChart(true);
 }
 
+window.SchedulerApp = {
+  state, applyDataset, runSolver, setStatus,
+  officialData: () => state.officialData,
+};
 init();
