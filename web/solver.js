@@ -410,7 +410,104 @@
              seconds: (performance.now() - started) / 1000 };
   }
 
-  const api = { buildSessions, solveCSP, evolve, fitness, countClashes, courseDayViolations, canonicalTeacher, RULES };
+  /* Teacher assignment (mirror of solver/teacher_assignment.py).
+     Variables: unassigned offerings. Domain: teachers whose expertise
+     matches (exact code, code prefix, or title keyword). Hard cap on
+     credit hours; a teacher may take many courses and sections.
+     Backtracking, most-constrained first, least-loaded value order.
+     Impossible cases return partial coverage with plain reasons. */
+  const normToken = text => String(text || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+
+  function expertiseMatches(teacher, offering) {
+    const code = normToken(offering.code);
+    const titleWords = new Set(String(offering.title || "").split(/\W+/).map(normToken));
+    for (const entry of teacher.expertise || []) {
+      const token = normToken(entry);
+      if (!token) continue;
+      if (token === code) return true;
+      if (token.length >= 3 && /^[a-z]+$/.test(token) && code.startsWith(token)) return true;
+      if (titleWords.has(token)) return true;
+    }
+    return false;
+  }
+
+  function assignTeachers(teachers, offerings, options) {
+    teachers = teachers || []; offerings = offerings || [];
+    const respectExisting = !options || options.respectExisting !== false;
+    const nodeBudget = (options && options.nodeBudget) || 20000;
+    const byTeacher = new Map(teachers.map(t => [t.id, t]));
+    const byOffering = new Map(offerings.map(o => [o.id, o]));
+    const credits = o => Number(o.credits) || 0;
+    const cap = t => Number(t.maxCredits) || 0;
+    const eligible = o => teachers.filter(t => expertiseMatches(t, o));
+    const computeLoads = assignments => {
+      const loads = {};
+      teachers.forEach(t => loads[t.id] = 0);
+      for (const [oid, tid] of Object.entries(assignments)) {
+        if (byOffering.has(oid) && tid in loads) loads[tid] += credits(byOffering.get(oid));
+      }
+      return loads;
+    };
+
+    let assignments = {};
+    if (respectExisting) {
+      for (const o of offerings) if (o.teacherId && byTeacher.has(o.teacherId)) assignments[o.id] = o.teacherId;
+    }
+    const pending = offerings.filter(o => !(o.id in assignments))
+      .sort((a, b) => eligible(a).length - eligible(b).length || credits(b) - credits(a));
+    let loads = computeLoads(assignments);
+    let nodes = 0;
+
+    const search = index => {
+      if (index === pending.length) return true;
+      if (++nodes > nodeBudget) return false;
+      const offering = pending[index];
+      const candidates = eligible(offering)
+        .filter(t => loads[t.id] + credits(offering) <= cap(t))
+        .sort((a, b) => loads[a.id] / Math.max(cap(a), 1) - loads[b.id] / Math.max(cap(b), 1)
+                        || loads[a.id] - loads[b.id]);
+      for (const teacher of candidates) {
+        assignments[offering.id] = teacher.id;
+        loads[teacher.id] += credits(offering);
+        if (search(index + 1)) return true;
+        delete assignments[offering.id];
+        loads[teacher.id] -= credits(offering);
+      }
+      return false;
+    };
+
+    if (!search(0)) {
+      // Greedy maximum coverage with reasons, never a hang or crash.
+      assignments = {};
+      if (respectExisting) {
+        for (const o of offerings) if (o.teacherId && byTeacher.has(o.teacherId)) assignments[o.id] = o.teacherId;
+      }
+      loads = computeLoads(assignments);
+      for (const offering of pending) {
+        const candidates = eligible(offering)
+          .filter(t => loads[t.id] + credits(offering) <= cap(t))
+          .sort((a, b) => loads[a.id] / Math.max(cap(a), 1) - loads[b.id] / Math.max(cap(b), 1));
+        if (!candidates.length) continue;
+        assignments[offering.id] = candidates[0].id;
+        loads[candidates[0].id] += credits(offering);
+      }
+    }
+
+    loads = computeLoads(assignments);
+    const reasonFor = offering => {
+      if (!teachers.length) return "No teachers exist in the dataset yet.";
+      const pool = eligible(offering);
+      if (!pool.length) return "No teacher has expertise matching " + offering.code +
+        " (" + offering.title + "). Add the code, its prefix, or a title keyword to a teacher's expertise.";
+      return "Every eligible teacher is at their credit-hour limit: " +
+        pool.map(t => t.name + " " + loads[t.id] + "/" + cap(t)).join(", ") + ".";
+    };
+    const unassigned = offerings.filter(o => !(o.id in assignments))
+      .map(o => ({ offeringId: o.id, code: o.code, section: o.section, reason: reasonFor(o) }));
+    return { assignments, unassigned, loads, complete: unassigned.length === 0, searchNodes: nodes };
+  }
+
+  const api = { buildSessions, solveCSP, evolve, fitness, countClashes, courseDayViolations, canonicalTeacher, expertiseMatches, assignTeachers, RULES };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   global.TimetableSolver = api;
 })(typeof window !== "undefined" ? window : globalThis);

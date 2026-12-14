@@ -7,7 +7,8 @@ with live evolution charting.
 
 CSC262 Artificial Intelligence semester final project.
 
-Live demo: https://hayyankhan062.github.io/smart-timetable-scheduler/
+Live demo: https://smart-timetable-scheduler-jet.vercel.app/
+Mirror: https://hayyankhan062.github.io/smart-timetable-scheduler/
 Repository: https://github.com/HayyanKhan062/smart-timetable-scheduler
 CLO-5: implement fundamental AI algorithms and techniques using appropriate
 software tools. CLO-6: develop an AI-based solution for a real-world problem
@@ -20,6 +21,7 @@ by integrating appropriate AI techniques.
 | A. Rules engine | Knowledge-based expert system, forward chaining production rules with explanation trace | `solver/rules_engine.py` |
 | B. CSP solver | Backtracking search, MRV variable ordering, forward checking via occupancy indexes | `solver/csp_solver.py` |
 | C. Optimizer | Genetic algorithm (tournament selection, section-block crossover, mutation, elitism, clash repair) plus hill-climbing local search | `solver/genetic_optimizer.py` |
+| D. Teacher assignment | CSP over course offerings: expertise match, credit-hour caps, balanced load | `solver/teacher_assignment.py` |
 
 The Python package in `solver/` is the reference implementation for the viva.
 `web/solver.js` mirrors the same algorithms in dependency-free JavaScript so
@@ -110,12 +112,70 @@ fitness chart, sticky timetable grid, teacher and room views, what-if
 controls, dark and light themes, print export, and tasteful motion in every
 section (entrance stagger, hover lift, cell cascade, animated progress).
 
+## Customization: using it next semester
+
+The Customize panel turns the demo into a tool the department can run
+every semester. The official Fall 2026 dataset is the default and stays
+read-only; custom datasets are saved in the browser (localStorage, no
+backend) and can be exported as JSON to move between devices.
+
+Step by step for a new semester, for example Spring 2027:
+
+1. Open Customize, then Semester and data. Create a blank semester
+   (current rooms are kept) or clone the official dataset and edit the
+   copy. Cloning infers each teacher's expertise from the courses they
+   teach; offerings whose instructor is unnamed in the source start
+   unassigned.
+2. In Sections and rooms, add or remove sections and lecture/lab rooms.
+3. In Teachers, add teachers by form or CSV import. Each teacher has
+   expertise entries (a course code like CSC262, a prefix like CSC, or a
+   title keyword like database), a maximum credit-hour load, and
+   optional unavailable days.
+4. In Courses, add course offerings by form or CSV import. One offering
+   is one course in one section, with credit hours, theory/lab kind,
+   sessions per week, and an optional teacher. Leave the teacher blank
+   to auto-assign. A teacher may take many offerings across courses and
+   sections; credit hours add up against their limit.
+5. In Assign and publish, run auto-assign. It respects expertise and
+   credit-hour caps, keeps loads balanced, leaves manual choices
+   untouched, and explains in plain language any offering it cannot
+   place. Validation lists missing teachers, missing rooms, overloads
+   and over-full sections before generation, so bad data fails fast
+   with a reason instead of hanging.
+6. Generate. The same rules engine, CSP solver and genetic algorithm
+   build the timetable from the custom dataset. Publish the section,
+   teacher and room views with Print (PDF) or Export CSV (every session,
+   for the department office).
+
+CSV formats (templates are downloadable in the panel):
+
+```csv
+code,title,section,program,credits,kind,sessions,teacher
+CSC262,Artificial Intelligence,BCS-4B,BCS,3,theory,2,
+CSC262,Artificial Intelligence Lab,BCS-4B,BCS,1,lab,1,
+```
+
+```csv
+name,expertise,maxCredits,unavailableDays
+Rasool Bukhsh,CSC262;artificial intelligence,12,
+Amna Nazeer,MTH;statistics,12,Friday
+```
+
+Course import creates missing sections and named teachers automatically
+and skips duplicates. The active dataset is always labelled on the
+timetable screen, and Reset returns to the official dataset at any time.
+
+Honest limitation: because the site is static, a custom dataset lives in
+one browser's localStorage. Use Export dataset JSON to back it up or
+hand it to another device; a shared multi-user database would need a
+backend, which is future scope.
+
 ## Future scope
 
-Exam datesheet scheduling with invigilators, teacher workload balancing,
-drag-and-drop editing with live clash warnings, room utilization heatmap,
-student elective clash checker, change notifications, multi-department
-rollout.
+Exam datesheet scheduling with invigilators, drag-and-drop editing with
+live clash warnings, room utilization heatmap, student elective clash
+checker, change notifications, multi-department rollout, and a shared
+backend so a whole department edits one dataset.
 
 ## References
 
