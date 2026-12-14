@@ -1,0 +1,341 @@
+/* Smart University Timetable Scheduler: browser solver.
+   Mirror of the Python reference implementation in ../solver/.
+   Subsystem A rules engine, Subsystem B CSP, Subsystem C genetic algorithm.
+   Kept dependency free so the demo deploys as a static site on Vercel. */
+(function (global) {
+  "use strict";
+  const DAYS = 6, PERIODS = 6;
+
+  function mulberry32(seed) {
+    return function () {
+      seed |= 0; seed = (seed + 0x6D2B79F5) | 0;
+      let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  /* Subsystem A: knowledge-based rules engine (forward chaining). */
+  const RULES = [
+    ["R1-lab-room", s => s.kind === "lab", "requires a computer lab room"],
+    ["R2-lab-duration", s => s.kind === "lab", "occupies one 3-hour block"],
+    ["R3-theory-room", s => s.kind === "theory", "requires a lecture room"],
+    ["R4-theory-duration", s => s.kind === "theory", "occupies one 90-minute period"],
+    ["R5-teacher-single-booking", () => true, "teacher cannot be double-booked"],
+    ["R6-section-single-booking", () => true, "section cannot be double-booked"],
+    ["R7-room-single-booking", () => true, "room cannot be double-booked"],
+    ["R8-same-course-spread", s => s.kind === "theory", "repeat lectures on different days"],
+  ];
+
+  function buildSessions(courses) {
+    const sessions = [];
+    let id = 0;
+    for (const c of courses) {
+      for (let i = 0; i < c.sessions; i++) {
+        const s = { id: id++, section: c.section, program: c.program, code: c.code,
+          title: c.title, teacher: c.teacher, kind: c.kind,
+          duration: c.kind === "lab" ? 2 : 1,
+          roomType: c.kind === "lab" ? "lab" : "lecture", prerequisites: [] };
+        for (const [name, cond, fact] of RULES) {
+          if (cond(s)) s.prerequisites.push([name, fact]);
+        }
+        sessions.push(s);
+      }
+    }
+    return sessions;
+  }
+
+  function legalSlots(s, data, unavailable) {
+    const rooms = s.roomType === "lab" ? data.lab_rooms : data.lecture_rooms;
+    const starts = s.duration === 2 ? [0, 2, 4] : [0, 1, 2, 3, 4, 5];
+    const blocked = unavailable[s.teacher] || new Set();
+    const out = [];
+    for (let d = 0; d < DAYS; d++) for (const st of starts) {
+      let bad = false;
+      for (let k = 0; k < s.duration; k++) if (blocked.has(d + ":" + (st + k))) bad = true;
+      if (!bad) for (const r of rooms) out.push([d, st, r]);
+    }
+    return out;
+  }
+
+  /* Subsystem B: CSP backtracking, MRV window, forward checking via occupancy. */
+  function solveCSP(sessions, data, unavailable, seed) {
+    const rng = mulberry32(seed || 42);
+    const started = performance.now();
+    const teacherLoad = {};
+    sessions.forEach(s => teacherLoad[s.teacher] = (teacherLoad[s.teacher] || 0) + s.duration);
+    const remaining = [...sessions].sort((a, b) =>
+      b.duration - a.duration || teacherLoad[b.teacher] - teacherLoad[a.teacher] || rng() - 0.5);
+    const domains = new Map();
+    for (const s of remaining) {
+      const values = legalSlots(s, data, unavailable);
+      values.sort((a, b) => a[1] - b[1] || rng() - 0.5);
+      domains.set(s.id, values);
+    }
+    const assignment = new Map();
+    const tBusy = new Set(), sBusy = new Set(), rBusy = new Set();
+    const courseDays = new Map();
+    let nodes = 0, backtracks = 0;
+    const stack = [];
+
+    const consistent = (s, d, st, r) => {
+      for (let k = 0; k < s.duration; k++) {
+        const p = st + k;
+        if (tBusy.has(s.teacher + "|" + d + "|" + p)) return false;
+        if (sBusy.has(s.section + "|" + d + "|" + p)) return false;
+        if (rBusy.has(r + "|" + d + "|" + p)) return false;
+      }
+      if (s.kind === "theory") {
+        const used = courseDays.get(s.section + "|" + s.code);
+        if (used && used.has(d)) return false;
+      }
+      return true;
+    };
+    const place = (s, d, st, r) => {
+      assignment.set(s.id, [d, st, r]);
+      for (let k = 0; k < s.duration; k++) {
+        const p = st + k;
+        tBusy.add(s.teacher + "|" + d + "|" + p);
+        sBusy.add(s.section + "|" + d + "|" + p);
+        rBusy.add(r + "|" + d + "|" + p);
+      }
+      if (s.kind === "theory") {
+        const key = s.section + "|" + s.code;
+        if (!courseDays.has(key)) courseDays.set(key, new Set());
+        courseDays.get(key).add(d);
+      }
+    };
+    const unplace = (s, d, st, r) => {
+      assignment.delete(s.id);
+      for (let k = 0; k < s.duration; k++) {
+        const p = st + k;
+        tBusy.delete(s.teacher + "|" + d + "|" + p);
+        sBusy.delete(s.section + "|" + d + "|" + p);
+        rBusy.delete(r + "|" + d + "|" + p);
+      }
+      if (s.kind === "theory") courseDays.get(s.section + "|" + s.code).delete(d);
+    };
+
+    while (remaining.length) {
+      let best = null, bestCount = Infinity;
+      for (const s of remaining.slice(0, 40)) {
+        let count = 0;
+        for (const [d, st, r] of domains.get(s.id)) {
+          if (consistent(s, d, st, r)) { count++; if (count >= bestCount) break; }
+        }
+        if (count < bestCount) { best = s; bestCount = count; if (count === 0) break; }
+      }
+      let placed = false;
+      for (const [d, st, r] of domains.get(best.id)) {
+        nodes++;
+        if (consistent(best, d, st, r)) {
+          place(best, d, st, r);
+          remaining.splice(remaining.indexOf(best), 1);
+          stack.push([best, d, st, r]);
+          placed = true;
+          break;
+        }
+      }
+      if (!placed) {
+        backtracks++;
+        if (backtracks > 200) return { assignment: null, nodes, backtracks };
+        for (let i = 0; i < Math.min(25, stack.length); i++) {
+          const [s, d, st, r] = stack.pop();
+          unplace(s, d, st, r);
+          remaining.unshift(s);
+          const dom = domains.get(s.id);
+          dom.sort(() => rng() - 0.5);
+          dom.sort((a, b) => a[1] - b[1]);
+        }
+      }
+    }
+    return { assignment, nodes, backtracks,
+             seconds: (performance.now() - started) / 1000 };
+  }
+
+  function countClashes(sessions, assignment) {
+    const byId = new Map(sessions.map(s => [s.id, s]));
+    const seen = [new Set(), new Set(), new Set()];
+    let clashes = 0;
+    for (const [sid, [d, st, r]] of assignment) {
+      const s = byId.get(sid);
+      for (let k = 0; k < s.duration; k++) {
+        const p = st + k;
+        const keys = [s.teacher + "|" + d + "|" + p, s.section + "|" + d + "|" + p, r + "|" + d + "|" + p];
+        keys.forEach((key, i) => { if (seen[i].has(key)) clashes++; seen[i].add(key); });
+      }
+    }
+    return clashes;
+  }
+
+  /* Subsystem C: genetic algorithm + hill-climbing local search. */
+  const WEIGHTS = { sectionGap: 4, teacherGap: 3, late: 2, roomSpread: 0.2, dayBalance: 1.5 };
+
+  function fitness(sessions, assignment) {
+    const byId = new Map(sessions.map(s => [s.id, s]));
+    const sectionDay = new Map(), teacherDay = new Map(), sectionRooms = new Map();
+    let late = 0;
+    for (const [sid, [d, st, r]] of assignment) {
+      const s = byId.get(sid);
+      for (let k = 0; k < s.duration; k++) {
+        const p = st + k;
+        const sk = s.section + "|" + d, tk = s.teacher + "|" + d;
+        if (!sectionDay.has(sk)) sectionDay.set(sk, new Set());
+        if (!teacherDay.has(tk)) teacherDay.set(tk, new Set());
+        sectionDay.get(sk).add(p); teacherDay.get(tk).add(p);
+      }
+      if (!sectionRooms.has(s.section)) sectionRooms.set(s.section, new Set());
+      sectionRooms.get(s.section).add(r);
+      if (st >= PERIODS - 1) late++;
+    }
+    const gaps = map => {
+      let total = 0;
+      for (const periods of map.values()) {
+        if (periods.size > 1) total += (Math.max(...periods) - Math.min(...periods) + 1) - periods.size;
+      }
+      return total;
+    };
+    const sectionGaps = gaps(sectionDay), teacherGaps = gaps(teacherDay);
+    let roomSpread = 0;
+    sectionRooms.forEach(r => roomSpread += r.size);
+    const loads = new Map();
+    for (const [key, periods] of sectionDay) {
+      const section = key.split("|")[0];
+      if (!loads.has(section)) loads.set(section, []);
+      loads.get(section).push(periods.size);
+    }
+    let imbalance = 0;
+    loads.forEach(days => {
+      const full = days.concat(Array(DAYS - days.length).fill(0));
+      const mean = full.reduce((a, b) => a + b, 0) / DAYS;
+      imbalance += full.reduce((a, x) => a + Math.abs(x - mean), 0);
+    });
+    const penalty = WEIGHTS.sectionGap * sectionGaps + WEIGHTS.teacherGap * teacherGaps
+      + WEIGHTS.late * late + WEIGHTS.roomSpread * roomSpread + WEIGHTS.dayBalance * imbalance;
+    return { score: -penalty, sectionGaps, teacherGaps, late, roomSpread,
+             imbalance: Math.round(imbalance * 10) / 10 };
+  }
+
+  function repair(sessions, data, unavailable, child, fallback, rng) {
+    const tBusy = new Set(), sBusy = new Set(), rBusy = new Set();
+    const out = new Map();
+    const fits = (s, cand) => {
+      const [d, st, r] = cand;
+      for (let k = 0; k < s.duration; k++) {
+        const p = st + k;
+        if (tBusy.has(s.teacher + "|" + d + "|" + p) ||
+            sBusy.has(s.section + "|" + d + "|" + p) ||
+            rBusy.has(r + "|" + d + "|" + p)) return false;
+      }
+      return true;
+    };
+    const keep = (s, cand) => {
+      out.set(s.id, cand);
+      const [d, st, r] = cand;
+      for (let k = 0; k < s.duration; k++) {
+        const p = st + k;
+        tBusy.add(s.teacher + "|" + d + "|" + p);
+        sBusy.add(s.section + "|" + d + "|" + p);
+        rBusy.add(r + "|" + d + "|" + p);
+      }
+    };
+    for (const s of sessions) {
+      if (fits(s, child.get(s.id))) { keep(s, child.get(s.id)); continue; }
+      if (fits(s, fallback.get(s.id))) { keep(s, fallback.get(s.id)); continue; }
+      const slots = legalSlots(s, data, unavailable).sort(() => rng() - 0.5);
+      const slot = slots.find(cand => fits(s, cand));
+      keep(s, slot || fallback.get(s.id));
+    }
+    return out;
+  }
+
+  function mutate(sessions, data, unavailable, individual, rng, moves) {
+    const child = new Map(individual);
+    for (let i = 0; i < moves; i++) {
+      const s = sessions[Math.floor(rng() * sessions.length)];
+      const slots = legalSlots(s, data, unavailable);
+      child.set(s.id, slots[Math.floor(rng() * slots.length)]);
+    }
+    return child;
+  }
+
+  /* Async evolution so the UI can animate the fitness chart per generation. */
+  async function evolve(sessions, data, unavailable, seedAssignment, options, onGeneration) {
+    const generations = options.generations || 30;
+    const popSize = options.population || 20;
+    const rng = mulberry32(options.seed || 7);
+    const started = performance.now();
+    let population = [new Map(seedAssignment)];
+    for (let i = 1; i < popSize; i++) {
+      population.push(repair(sessions, data, unavailable,
+        mutate(sessions, data, unavailable, seedAssignment, rng, Math.max(4, sessions.length / 25 | 0)),
+        seedAssignment, rng));
+    }
+    const scoreAll = pop => pop
+      .map(ind => [fitness(sessions, ind).score, ind])
+      .sort((a, b) => b[0] - a[0]);
+    let scored = scoreAll(population);
+    const history = [Math.round(scored[0][0] * 100) / 100];
+    const avgHistory = [Math.round(scored.reduce((x, y) => x + y[0], 0) / scored.length * 100) / 100];
+    if (onGeneration) onGeneration(0, history[0], scored[0][1]);
+
+    for (let gen = 1; gen <= generations; gen++) {
+      const children = [scored[0][1]];
+      const tournament = () => {
+        let best = null;
+        for (let i = 0; i < 3; i++) {
+          const c = scored[Math.floor(rng() * scored.length)];
+          if (!best || c[0] > best[0]) best = c;
+        }
+        return best[1];
+      };
+      while (children.length < popSize) {
+        const a = tournament(), b = tournament();
+        const child = new Map();
+        // Section-block crossover: inherit each section schedule whole from
+        // one parent, preserving good per-section structure.
+        const sectionParent = new Map();
+        for (const s of sessions) {
+          if (!sectionParent.has(s.section)) sectionParent.set(s.section, rng() < 0.5 ? a : b);
+          child.set(s.id, sectionParent.get(s.section).get(s.id));
+        }
+        let repaired = repair(sessions, data, unavailable, child, a, rng);
+        repaired = repair(sessions, data, unavailable,
+          mutate(sessions, data, unavailable, repaired, rng, 4),
+          repaired, rng);
+        children.push(repaired);
+      }
+      scored = scoreAll(children);
+      history.push(Math.round(scored[0][0] * 100) / 100);
+      avgHistory.push(Math.round(scored.reduce((x, y) => x + y[0], 0) / scored.length * 100) / 100);
+      if (onGeneration) {
+        onGeneration(gen, history[gen], scored[0][1]);
+        await new Promise(r => setTimeout(r, 30));
+      }
+    }
+
+    /* Hill-climbing local search polish. */
+    let best = new Map(scored[0][1]);
+    let bestScore = fitness(sessions, best).score;
+    let accepted = 0;
+    for (let i = 0; i < 2500; i++) {
+      const s = sessions[Math.floor(rng() * sessions.length)];
+      const slots = legalSlots(s, data, unavailable);
+      const trial = new Map(best);
+      trial.set(s.id, slots[Math.floor(rng() * slots.length)]);
+      if (countClashes(sessions, trial) > 0) continue;
+      const score = fitness(sessions, trial).score;
+      if (score > bestScore) { best = trial; bestScore = score; accepted++; }
+    }
+    const finalFit = fitness(sessions, best);
+    return { assignment: best, history, avgHistory, initialFitness: history[0],
+             finalFitness: Math.round(finalFit.score * 100) / 100,
+             breakdown: finalFit, localMoves: accepted,
+             clashes: countClashes(sessions, best),
+             seconds: (performance.now() - started) / 1000 };
+  }
+
+  const api = { buildSessions, solveCSP, evolve, fitness, countClashes, RULES };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  global.TimetableSolver = api;
+})(typeof window !== "undefined" ? window : globalThis);
