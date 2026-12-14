@@ -58,12 +58,57 @@ class TimetableCSP:
         blocked = self.unavailable.get(s.teacher, set())
         return any((day, start + k) in blocked for k in range(s.duration))
 
+    def preflight(self):
+        """Fast infeasibility checks so impossible inputs fail in
+        milliseconds with a reason instead of churning in search.
+        Returns a reason string, or None when the instance may be solvable."""
+        if not self.sessions:
+            return None
+        if any(s.room_type == "lab" for s in self.sessions) \
+                and not self.lab_rooms:
+            return "Lab sessions exist but no lab rooms are available."
+        if any(s.room_type != "lab" for s in self.sessions) \
+                and not self.lecture_rooms:
+            return "Theory sessions exist but no lecture rooms are available."
+        total_slots = DAYS * PERIODS
+        teacher_load, section_load = {}, {}
+        lab_periods = theory_periods = 0
+        for s in self.sessions:
+            teacher_load[s.teacher] = teacher_load.get(s.teacher, 0) + s.duration
+            section_load[s.section] = section_load.get(s.section, 0) + s.duration
+            if s.room_type == "lab":
+                lab_periods += s.duration
+            else:
+                theory_periods += s.duration
+            if not any(True for _ in self.domain(s)):
+                return (f"No legal slot for {s.label}: teacher {s.teacher} "
+                        f"is unavailable in every period.")
+        for teacher, load in teacher_load.items():
+            free = total_slots - len(self.unavailable.get(teacher, set()))
+            if load > free:
+                return (f"{teacher} needs {load} periods but only {free} "
+                        f"are available.")
+        for section, load in section_load.items():
+            if load > total_slots:
+                return (f"Section {section} needs {load} periods, more "
+                        f"than the {total_slots} in a week.")
+        if lab_periods > len(self.lab_rooms) * total_slots:
+            return "Lab demand exceeds total lab room capacity."
+        if theory_periods > len(self.lecture_rooms) * total_slots:
+            return "Theory demand exceeds total lecture room capacity."
+        return None
+
     # -- search ------------------------------------------------------------
     def solve(self, seed=42, time_limit=120):
         """Backtracking search. Returns (assignment, stats) or (None, stats)."""
         rng = random.Random(seed)
         started = time.time()
         self.nodes = self.backtracks = 0
+        reason = self.preflight()
+        if reason:
+            stats = self._stats(started, 0)
+            stats["reason"] = reason
+            return None, stats
         assignment = {}
         # Occupancy indexes: the forward-checking state.
         teacher_busy, section_busy, room_busy = set(), set(), set()
@@ -143,7 +188,9 @@ class TimetableCSP:
 
         while remaining:
             if time.time() - started > time_limit:
-                return None, self._stats(started, len(assignment))
+                stats = self._stats(started, len(assignment))
+                stats["reason"] = "Search time limit reached."
+                return None, stats
             s = select_mrv()
             placed = False
             for (d, st, r) in domains[s.id]:
@@ -161,7 +208,10 @@ class TimetableCSP:
             # is far cheaper than deep backtracking (min-conflicts insight).
             self.backtracks += 1
             if self.backtracks > 200:
-                return None, self._stats(started, len(assignment))
+                stats = self._stats(started, len(assignment))
+                stats["reason"] = ("Constraints appear unsatisfiable: "
+                                   "search exhausted its restart budget.")
+                return None, stats
             # Undo the last 25 placements and reshuffle their value order.
             for _ in range(min(25, len(stack))):
                 s_old, (d, st, r) = stack.pop()
@@ -193,3 +243,19 @@ def count_clashes(sessions, assignment):
                     clashes += 1
                 seen[key] = sid
     return clashes
+
+
+def course_day_violations(sessions, assignment):
+    """C5 check: repeat theory lectures of one course/section per day."""
+    by_id = {s.id: s for s in sessions}
+    seen = {}
+    violations = 0
+    for sid, (day, _start, _room) in assignment.items():
+        s = by_id[sid]
+        if s.kind != "theory":
+            continue
+        key = (s.section, s.code, day)
+        if key in seen:
+            violations += 1
+        seen[key] = sid
+    return violations

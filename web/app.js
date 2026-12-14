@@ -43,8 +43,18 @@ function animateValue(el, target, format) {
 }
 
 async function init() {
-  const res = await fetch("department.json");
-  state.data = await res.json();
+  let res;
+  try {
+    res = await fetch("department.json");
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    state.data = await res.json();
+  } catch (err) {
+    setStatus("Data failed to load", "");
+    $("verdict").textContent = "Department data could not be loaded (" +
+      err.message + "). Check the connection and refresh.";
+    $("gridSubtitle").textContent = "Data failed to load.";
+    return;
+  }
   state.sessions = TimetableSolver.buildSessions(state.data.courses);
   buildControls();
   renderGrid();
@@ -53,8 +63,10 @@ async function init() {
   $("themeToggle").addEventListener("click", toggleTheme);
   document.querySelectorAll(".segment").forEach(btn =>
     btn.addEventListener("click", () => {
-      document.querySelectorAll(".segment").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
+      document.querySelectorAll(".segment").forEach(b => {
+        b.classList.remove("active"); b.setAttribute("aria-selected", "false");
+      });
+      btn.classList.add("active"); btn.setAttribute("aria-selected", "true");
       state.view = btn.dataset.view;
       renderGrid();
     }));
@@ -74,7 +86,7 @@ function buildControls() {
   document.querySelectorAll(".scope-chip").forEach(chip => {
     const pick = () => { state.program = chip.dataset.program; syncSelectors(); renderGrid(); };
     chip.addEventListener("click", pick);
-    chip.addEventListener("keydown", e => { if (e.key === "Enter") pick(); });
+    chip.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } });
   });
   $("programSelect").innerHTML = programs.map(p => `<option>${p}</option>`).join("");
   $("programSelect").value = state.program;
@@ -84,11 +96,24 @@ function buildControls() {
   $("sectionSelect").addEventListener("change", e => {
     state.section = e.target.value; renderGrid();
   });
-  const teachers = [...state.data.teachers].sort();
+  // Canonical teacher identities from sessions: the raw timetable lists
+  // some teachers under title variants, which are one person.
+  const teachers = [...new Set(state.sessions.map(s => s.teacher))].sort();
   $("teacherSelect").innerHTML = teachers.map(t => `<option>${esc(t)}</option>`).join("");
-  state.teacher = teachers.includes("Ms. Haseena Kainat") ? "Ms. Haseena Kainat" : teachers[0];
+  state.teacher = teachers.includes("Haseena Kainat") ? "Haseena Kainat" : teachers[0];
   $("teacherSelect").value = state.teacher;
-  $("teacherSelect").addEventListener("change", e => { state.teacher = e.target.value; });
+  $("teacherSelect").addEventListener("change", e => {
+    state.teacher = e.target.value;
+    if (state.view === "teacher") renderGrid();
+  });
+  const rooms = [...state.data.lecture_rooms, ...state.data.lab_rooms];
+  $("roomSelect").innerHTML = rooms.map(r => `<option>${esc(r)}</option>`).join("");
+  state.room = rooms.includes("CL-10") ? "CL-10" : rooms[0];
+  $("roomSelect").value = state.room;
+  $("roomSelect").addEventListener("change", e => {
+    state.room = e.target.value;
+    if (state.view === "room") renderGrid();
+  });
   $("dayChips").innerHTML = DAYS.map((d, i) =>
     `<button class="day-chip" data-day="${i}">${d.slice(0, 3)}</button>`).join("");
   document.querySelectorAll(".day-chip").forEach(chip =>
@@ -113,9 +138,11 @@ function buildControls() {
     runSolver();
   });
   $("clearUnavailable").addEventListener("click", () => {
+    const wasActive = Object.keys(state.unavailable).length > 0;
     state.unavailable = {}; state.unavailableDays.clear();
     document.querySelectorAll(".day-chip").forEach(c => c.classList.remove("active"));
     $("unavailableNote").textContent = "";
+    if (wasActive) runSolver();
   });
   syncSelectors();
 }
@@ -149,7 +176,8 @@ async function runSolver() {
   const csp = TimetableSolver.solveCSP(state.sessions, state.data, state.unavailable, 42);
   if (!csp.assignment) {
     setStatus("No solution", "");
-    $("verdict").textContent = "CSP could not place every session under these constraints.";
+    $("verdict").textContent = csp.reason ||
+      "CSP could not place every session under these constraints.";
     btn.disabled = false; state.running = false;
     $("generateLabel").textContent = "Generate timetable";
     $("progressBar").style.width = "0";
@@ -328,6 +356,7 @@ function drawChart(final) {
 function toggleTheme() {
   const root = document.documentElement;
   root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+  try { localStorage.setItem("scheduler-theme", root.dataset.theme); } catch (e) {}
   drawChart(true);
 }
 

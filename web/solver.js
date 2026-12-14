@@ -27,15 +27,36 @@
     ["R8-same-course-spread", s => s.kind === "theory", "repeat lectures on different days"],
   ];
 
+  const TEACHER_ALIASES = { "hilal jaan": "hilal jan" };
+  function canonicalTeacher(name) {
+    let text = String(name || "").trim().replace(/\s+/g, " ");
+    text = text.replace(/^[\d\s\(\),]+/, "");
+    let key = text.replace(/^(mr|ms|mrs|miss|dr|prof)\.?\s+/i, "").toLowerCase();
+    if (!/[a-z]/.test(key)) return "TBA";
+    key = TEACHER_ALIASES[key] || key;
+    if (!key) return "TBA";
+    return key.replace(/\b\w/g, ch => ch.toUpperCase());
+  }
+
   function buildSessions(courses) {
     const sessions = [];
     let id = 0;
-    for (const c of courses) {
-      for (let i = 0; i < c.sessions; i++) {
-        const s = { id: id++, section: c.section, program: c.program, code: c.code,
-          title: c.title, teacher: c.teacher, kind: c.kind,
-          duration: c.kind === "lab" ? 2 : 1,
-          roomType: c.kind === "lab" ? "lab" : "lecture", prerequisites: [] };
+    for (const c of courses || []) {
+      const count = Number.parseInt(c.sessions, 10) || 0;
+      if (count <= 0) continue;
+      const section = String(c.section || "UNKNOWN").trim();
+      const kind = String(c.kind || "").toLowerCase() === "lab" ? "lab" : "theory";
+      for (let i = 0; i < count; i++) {
+        const s = { id: id++, section,
+          program: String(c.program || section.split("-")[0]).trim(),
+          code: String(c.code || "GEN000").trim(),
+          title: String(c.title || "Untitled course").trim(),
+          teacher: canonicalTeacher(c.teacher) !== "TBA"
+            ? canonicalTeacher(c.teacher)
+            : "TBA (" + section + " " + String(c.code || "GEN000").trim() + ")",
+          kind,
+          duration: kind === "lab" ? 2 : 1,
+          roomType: kind === "lab" ? "lab" : "lecture", prerequisites: [] };
         for (const [name, cond, fact] of RULES) {
           if (cond(s)) s.prerequisites.push([name, fact]);
         }
@@ -59,7 +80,37 @@
   }
 
   /* Subsystem B: CSP backtracking, MRV window, forward checking via occupancy. */
+  function preflight(sessions, data, unavailable) {
+    if (!sessions.length) return null;
+    if (sessions.some(s => s.roomType === "lab") && !data.lab_rooms.length)
+      return "Lab sessions exist but no lab rooms are available.";
+    if (sessions.some(s => s.roomType !== "lab") && !data.lecture_rooms.length)
+      return "Theory sessions exist but no lecture rooms are available.";
+    const total = DAYS * PERIODS;
+    const tLoad = {}, sLoad = {};
+    let labP = 0, theoryP = 0;
+    for (const s of sessions) {
+      tLoad[s.teacher] = (tLoad[s.teacher] || 0) + s.duration;
+      sLoad[s.section] = (sLoad[s.section] || 0) + s.duration;
+      if (s.roomType === "lab") labP += s.duration; else theoryP += s.duration;
+      if (!legalSlots(s, data, unavailable).length)
+        return "No legal slot for " + s.section + " " + s.code +
+               ": teacher " + s.teacher + " is unavailable in every period.";
+    }
+    for (const [t, load] of Object.entries(tLoad)) {
+      const free = total - (unavailable[t] ? unavailable[t].size : 0);
+      if (load > free) return t + " needs " + load + " periods but only " + free + " are available.";
+    }
+    for (const [sec, load] of Object.entries(sLoad))
+      if (load > total) return "Section " + sec + " needs " + load + " periods, more than the " + total + " in a week.";
+    if (labP > data.lab_rooms.length * total) return "Lab demand exceeds total lab room capacity.";
+    if (theoryP > data.lecture_rooms.length * total) return "Theory demand exceeds total lecture room capacity.";
+    return null;
+  }
+
   function solveCSP(sessions, data, unavailable, seed) {
+    const reason = preflight(sessions, data, unavailable);
+    if (reason) return { assignment: null, nodes: 0, backtracks: 0, reason };
     const rng = mulberry32(seed || 42);
     const started = performance.now();
     const teacherLoad = {};
@@ -138,7 +189,7 @@
       }
       if (!placed) {
         backtracks++;
-        if (backtracks > 200) return { assignment: null, nodes, backtracks };
+        if (backtracks > 200) return { assignment: null, nodes, backtracks, reason: "Constraints appear unsatisfiable: search exhausted its restart budget." };
         for (let i = 0; i < Math.min(25, stack.length); i++) {
           const [s, d, st, r] = stack.pop();
           unplace(s, d, st, r);
@@ -216,11 +267,27 @@
              imbalance: Math.round(imbalance * 10) / 10 };
   }
 
+  function courseDayViolations(sessions, assignment) {
+    const byId = new Map(sessions.map(s => [s.id, s]));
+    const seen = new Set(); let violations = 0;
+    for (const [sid, [d]] of assignment) {
+      const s = byId.get(sid);
+      if (!s || s.kind !== "theory") continue;
+      const key = s.section + "|" + s.code + "|" + d;
+      if (seen.has(key)) violations++;
+      seen.add(key);
+    }
+    return violations;
+  }
+
   function repair(sessions, data, unavailable, child, fallback, rng) {
     const tBusy = new Set(), sBusy = new Set(), rBusy = new Set();
+    const courseDays = new Set();
     const out = new Map();
     const fits = (s, cand) => {
+      if (!cand) return false;
       const [d, st, r] = cand;
+      if (s.kind === "theory" && courseDays.has(s.section + "|" + s.code + "|" + d)) return false;
       for (let k = 0; k < s.duration; k++) {
         const p = st + k;
         if (tBusy.has(s.teacher + "|" + d + "|" + p) ||
@@ -231,6 +298,7 @@
     };
     const keep = (s, cand) => {
       out.set(s.id, cand);
+      if (s.kind === "theory") courseDays.add(s.section + "|" + s.code + "|" + cand[0]);
       const [d, st, r] = cand;
       for (let k = 0; k < s.duration; k++) {
         const p = st + k;
@@ -254,7 +322,7 @@
     for (let i = 0; i < moves; i++) {
       const s = sessions[Math.floor(rng() * sessions.length)];
       const slots = legalSlots(s, data, unavailable);
-      child.set(s.id, slots[Math.floor(rng() * slots.length)]);
+      if (slots.length) child.set(s.id, slots[Math.floor(rng() * slots.length)]);
     }
     return child;
   }
@@ -265,6 +333,10 @@
     const popSize = options.population || 20;
     const rng = mulberry32(options.seed || 7);
     const started = performance.now();
+    if (!sessions.length) return { assignment: new Map(), history: [0],
+      avgHistory: [0], initialFitness: 0, finalFitness: 0,
+      breakdown: fitness([], new Map()), localMoves: 0, clashes: 0,
+      courseDayViolations: 0, seconds: 0 };
     let population = [new Map(seedAssignment)];
     for (let i = 1; i < popSize; i++) {
       population.push(repair(sessions, data, unavailable,
@@ -321,9 +393,11 @@
     for (let i = 0; i < 2500; i++) {
       const s = sessions[Math.floor(rng() * sessions.length)];
       const slots = legalSlots(s, data, unavailable);
+      if (!slots.length) continue;
       const trial = new Map(best);
       trial.set(s.id, slots[Math.floor(rng() * slots.length)]);
       if (countClashes(sessions, trial) > 0) continue;
+      if (courseDayViolations(sessions, trial) > 0) continue;
       const score = fitness(sessions, trial).score;
       if (score > bestScore) { best = trial; bestScore = score; accepted++; }
     }
@@ -332,10 +406,11 @@
              finalFitness: Math.round(finalFit.score * 100) / 100,
              breakdown: finalFit, localMoves: accepted,
              clashes: countClashes(sessions, best),
+             courseDayViolations: courseDayViolations(sessions, best),
              seconds: (performance.now() - started) / 1000 };
   }
 
-  const api = { buildSessions, solveCSP, evolve, fitness, countClashes, RULES };
+  const api = { buildSessions, solveCSP, evolve, fitness, countClashes, courseDayViolations, canonicalTeacher, RULES };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   global.TimetableSolver = api;
 })(typeof window !== "undefined" ? window : globalThis);

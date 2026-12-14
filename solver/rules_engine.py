@@ -10,7 +10,30 @@ viva: this is the classic explanation facility of a knowledge-based system.
 Course mapping: CSC262 lab work on knowledge-based systems (Lab 4) applied
 to a real department problem (CLO-5, CLO-6).
 """
+import re
 from dataclasses import dataclass, field
+
+# The official timetable lists some teachers under title variants
+# ("Ms. Haseena Kainat" vs "Haseena Kainat"). They are one person, so the
+# solver must use one canonical identity or it could double-book them and
+# the what-if control would only block half their classes.
+_TEACHER_ALIASES = {"hilal jaan": "hilal jan"}
+
+
+def canonical_teacher(name) -> str:
+    """One identity per teacher: strip titles, case and spacing variants."""
+    text = re.sub(r"\s+", " ", str(name or "").strip())
+    # Credit-hour fragments from the PDF text layer ("1 (0 1) Dr. X",
+    # "(0 0)") are not names; strip them before identity matching.
+    text = re.sub(r"^[\d\s\(\),]+", "", text)
+    key = re.sub(r"^(mr|ms|mrs|miss|dr|prof)\.?\s+", "", text,
+                 flags=re.IGNORECASE).lower()
+    if not re.search(r"[a-z]", key):
+        return "TBA"
+    key = _TEACHER_ALIASES.get(key, key)
+    if not key:
+        return "TBA"
+    return key.title()
 
 
 @dataclass
@@ -64,15 +87,39 @@ RULES = [
 
 
 def build_sessions(courses: list[dict]) -> list[Session]:
-    """Expand course rows into weekly sessions and run inference on each."""
+    """Expand course rows into weekly sessions and run inference on each.
+
+    Defensive against real timetable data: missing teacher becomes TBA,
+    unknown/hybrid kinds are treated as theory (hybrid classes still need
+    a room slot in this model), non-positive session counts are skipped,
+    and teacher title variants collapse to one canonical identity.
+    """
     sessions: list[Session] = []
     next_id = 0
-    for course in courses:
-        for _ in range(course["sessions"]):
+    for course in courses or []:
+        try:
+            count = int(course.get("sessions") or 0)
+        except (TypeError, ValueError):
+            count = 0
+        if count <= 0:
+            continue
+        section = str(course.get("section") or "UNKNOWN").strip()
+        kind = "lab" if str(course.get("kind") or "").lower() == "lab" \
+            else "theory"
+        for _ in range(count):
             s = Session(
-                id=next_id, section=course["section"], program=course["program"],
-                code=course["code"], title=course["title"],
-                teacher=course["teacher"], kind=course["kind"],
+                id=next_id, section=section,
+                program=str(course.get("program")
+                            or section.split("-")[0]).strip(),
+                code=str(course.get("code") or "GEN000").strip(),
+                title=str(course.get("title") or "Untitled course").strip(),
+                # Unknown teachers get a per-course identity so unrelated
+                # online classes are not falsely double-booked as one TBA.
+                teacher=(canonical_teacher(course.get("teacher"))
+                         if canonical_teacher(course.get("teacher")) != "TBA"
+                         else f"TBA ({section} "
+                              f"{str(course.get('code') or 'GEN000').strip()})"),
+                kind=kind,
             )
             next_id += 1
             infer(s)

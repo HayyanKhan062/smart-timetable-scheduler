@@ -23,7 +23,7 @@ clash appears. Fitness history per generation is returned for the UI chart.
 import random
 import time
 
-from csp_solver import DAYS, PERIODS, count_clashes
+from csp_solver import DAYS, PERIODS, count_clashes, course_day_violations
 
 WEIGHTS = {"section_gap": 4.0, "teacher_gap": 3.0, "late": 2.0,
            "room_spread": 0.2, "day_balance": 1.5}
@@ -106,6 +106,7 @@ class GeneticOptimizer:
         # Greedy repair: walk sessions, keep a gene only if it does not
         # clash with already kept genes; otherwise use the fallback gene.
         teacher_busy, section_busy, room_busy = set(), set(), set()
+        course_days = set()  # C5: (section, code, day) for theory
         repaired = {}
         for s in self.sessions:
             for candidate in (child[s.id], fallback[s.id]):
@@ -115,11 +116,15 @@ class GeneticOptimizer:
                 rkeys = [(room, day, start + k) for k in range(s.duration)]
                 if (not any(k in teacher_busy for k in keys)
                         and not any(k in section_busy for k in skeys)
-                        and not any(k in room_busy for k in rkeys)):
+                        and not any(k in room_busy for k in rkeys)
+                        and not (s.kind == "theory"
+                                 and (s.section, s.code, day) in course_days)):
                     repaired[s.id] = candidate
                     teacher_busy.update(keys)
                     section_busy.update(skeys)
                     room_busy.update(rkeys)
+                    if s.kind == "theory":
+                        course_days.add((s.section, s.code, day))
                     break
             else:
                 # Neither gene fits: search any legal slot that does, so the
@@ -132,10 +137,15 @@ class GeneticOptimizer:
                     rkeys = [(room, day, start + k) for k in range(s.duration)]
                     if (not any(k in teacher_busy for k in keys)
                             and not any(k in section_busy for k in skeys)
-                            and not any(k in room_busy for k in rkeys)):
+                            and not any(k in room_busy for k in rkeys)
+                            and not (s.kind == "theory"
+                                     and (s.section, s.code, day)
+                                     in course_days)):
                         repaired[s.id] = (day, start, room)
                         teacher_busy.update(keys); section_busy.update(skeys)
                         room_busy.update(rkeys)
+                        if s.kind == "theory":
+                            course_days.add((s.section, s.code, day))
                         break
                 else:
                     repaired[s.id] = fallback[s.id]
@@ -145,6 +155,12 @@ class GeneticOptimizer:
                seed=7, mutation_rate=0.03):
         rng = random.Random(seed)
         started = time.time()
+        if not self.sessions:
+            return {}, {"generations": 0, "population": 0,
+                        "fitness_history": [0.0], "initial_fitness": 0.0,
+                        "final_fitness": 0.0, "local_search_moves": 0,
+                        "clashes": 0, "course_day_violations": 0,
+                        "breakdown": fitness([], {})[1], "seconds": 0.0}
         base = dict(seed_assignment)
         population = [base]
         for _ in range(population_size - 1):
@@ -188,6 +204,7 @@ class GeneticOptimizer:
                  "initial_fitness": history[0], "final_fitness": round(score, 2),
                  "local_search_moves": local_moves,
                  "clashes": count_clashes(self.sessions, best),
+                 "course_day_violations": course_day_violations(self.sessions, best),
                  "breakdown": breakdown,
                  "seconds": round(time.time() - started, 3)}
         return best, stats
@@ -202,6 +219,8 @@ class GeneticOptimizer:
             trial = dict(current)
             trial[s.id] = rng.choice(self._legal_slots(s))
             if count_clashes(self.sessions, trial) > 0:
+                continue
+            if course_day_violations(self.sessions, trial) > 0:
                 continue
             score = fitness(self.sessions, trial)[0]
             if score > current_score:
