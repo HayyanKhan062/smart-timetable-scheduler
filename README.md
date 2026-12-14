@@ -28,7 +28,7 @@ Both share `data/department.json`.
 
 ### CSP model
 
-- Variables: one per weekly session (371 in the department dataset)
+- Variables: one per weekly session (704 in the department dataset)
 - Domains: day, start period and room triples allowed by the rules engine
 - Hard constraints: no teacher, section or room double-booking; labs only
   in lab rooms as 3-hour blocks; repeat lectures of a course on different
@@ -40,22 +40,29 @@ Both share `data/department.json`.
 
 Derived from the official Department of Computer Science Fall 2026 timetable
 PDF. `data/parse_timetable.py` extracts the course tables with pdftotext.
-Parsed cleanly: 34 sections across all five programmes (BCS 12, BSE 5,
-BAI 4, BDS 7, BCT 6), 231 course rows, 371 weekly sessions, 105 teachers,
-22 lecture rooms and 12 computer labs. The remaining section pages of the
-PDF do not expose a readable text layer, so they are not claimed in the
-dataset. Hybrid and seminar rows without a physical room are excluded.
+All 50 sections across the five programmes parse (BCS 15, BSE 11, BAI 8,
+BDS 8, BCT 8): 450 course rows, 704 weekly sessions, 143 instructor name
+variants collapsing to 127 canonical teachers, 22 lecture rooms and 12
+computer labs. The semester sheets use several layout variants (section
+written "BCS 1a" or "BCS - 5a", credits "3 (2 1)" or "3(2,1)", LAB or
+Lab); the parser accepts all of them. Rows with no named instructor
+(capstone and final-year projects, HUM434, TA labs, hybrid classes) are
+kept with a per-course TBA identity. BCS-6B is listed with labs only in
+the source because its theory classes are merged with BCS-6A; the dataset
+keeps it exactly as printed.
 
 ## Verified results
 
 Python reference run (`python3 solver/solve.py`):
 
-- CSP placed 371 of 371 sessions, 0 hard clashes, 37,095 search nodes, 5.4 s
-- GA fitness improved from -204.0 to -197.4 over 40 generations plus local
-  search, still 0 clashes, student gaps 0
-- Teacher-unavailable what-if also verified clash free
+- CSP placed 704 of 704 sessions, 0 hard clashes, 130,944 search nodes,
+  11.3 s
+- GA fitness improved from -836.7 to -784.2 over 40 generations plus local
+  search, still 0 clashes
+- Teacher-unavailable what-if also verified clash free (edge-case tests)
 
-Browser run matches: 0 clashes, fitness about -190 after 30 generations.
+Browser solver (same algorithms in JS) also places 704 of 704 with
+0 clashes, fitness about -824.6 to -756.4 after 30 generations.
 
 ## Run it
 

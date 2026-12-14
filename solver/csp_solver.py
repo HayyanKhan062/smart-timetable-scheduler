@@ -1,7 +1,7 @@
 """Subsystem B: Timetable Assignment as a Constraint Satisfaction Problem.
 
 Formal CSP model (Russell and Norvig, ch. 6):
-  Variables : one per weekly session (371 in the department dataset)
+  Variables : one per weekly session (704 in the department dataset)
   Domains   : (day, start_period, room) triples allowed by the rules engine
   Constraints (hard):
     C1 teacher not double-booked in any period
@@ -165,7 +165,7 @@ class TimetableCSP:
                 course_days[(s.section, s.code)].discard(day)
 
         # Iterative deepening over the ordered variable list with MRV
-        # re-selection among the next window: full MRV over 371 variables
+        # re-selection among the next window: full MRV over 704 variables
         # each node is wasteful; a window keeps the benefit at low cost.
         remaining = list(order)
         stack = []  # (session, value_index) frames for backtracking

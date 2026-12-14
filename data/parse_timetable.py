@@ -4,13 +4,24 @@ Source PDF: COMSATS Islamabad, Department of Computer Science,
 Time Table Undergraduate Programme Fall 2026 (15 pages).
 Input text was produced with: pdftotext -layout <pdf> timetable_raw.txt
 
-Each section block ends with a course table:
-    BCS 1a   CSC103 - Programming Fundamentals    4 (3 1)    Mr. Rizwan Rashid
-    BCS 1a   CSC103 - Programming Fundamentals    LAB        Anayat Ullah
+Each section block ends with a course table, but the Excel sheets behind
+the PDF use several layout variants across semesters, for example:
+    BCS 1a    CSC103 - Programming Fundamentals    4 (3 1)    Mr. Rizwan Rashid
+    BCS - 5a  CSC325 - Computer Organization       3 (2 1)    Mr. Taimur Shahzad
+    BCS 6a    CSC275-Computer Networks             3(2,1)     Sara Ali
+    BSE - 7b  CSC302 - Software Quality Eng.       Lab        TA
 
-We extract those rows. Rows whose instructor is HYBRID / TA / SEMINAR-only or
-whose text layer is truncated are kept only when section, code and instructor
-are all readable; the README documents this provenance honestly.
+An earlier version of this parser only matched the first variant and
+silently dropped the other semester pages, yielding 34 of the 50
+sections. The row pattern below accepts every variant in the document:
+optional dash after the programme, optional dash after the course code,
+credit hours written as "3 (2 1)", "3(2,1)" or "4(0, 4)", and LAB/Lab.
+With that, all 50 sections and all 450 course-table rows parse.
+
+Rows whose instructor cell is HYBRID, TA, 0 or blank (capstone and
+final-year project rows, HUM434) are kept with an empty teacher; the
+rules engine gives them a per-course TBA identity so unrelated classes
+are not falsely double-booked as one person.
 """
 import json
 import re
@@ -21,10 +32,13 @@ HERE = Path(__file__).parent
 RAW = (HERE / "timetable_raw.txt").read_text(errors="ignore")
 
 ROW = re.compile(
-    r"^\s*(BCS|BSE|BAI|BDS|BCT)\s+(\d+[a-zA-Z]?)\s+"
-    r"([A-Z]{2,4}\d{3}[A-Z]?)\s*-\s*(.+?)\s{2,}"
-    r"(LAB|SEMINAR|\d\s*\(\d\s*\d\)|\d)\s+(.+?)\s*$"
+    r"^\s*(BCS|BSE|BAI|BDS|BCT)\s*-?\s*(\d+[a-zA-Z]?)\s+"
+    r"([A-Z]{2,4}\d{3}[A-Z]?)\s*-?\s*(.+?)\s{2,}"
+    r"(LAB|Lab|FALSE|\d\s*\(\d[\s,]\s?\d\)|\d)\s*(.*?)\s*$"
 )
+
+# Instructor cells that do not name a person.
+NO_TEACHER = {"", "0", "TA", "HYBRID", "ONLINE CLASSES", "FALSE"}
 
 LECTURE_ROOMS = ["105", "106", "107", "108", "109", "110", "111", "112",
                  "206", "207", "208", "209", "210", "211", "212",
@@ -36,7 +50,15 @@ LAB_ROOMS = ["CL-2", "CL-5", "CL-6", "CL-7", "CL-8", "CL-9", "CL-10",
 def clean_teacher(name: str) -> str:
     name = re.sub(r"\s*\(VF\)\s*", "", name).strip()
     name = re.sub(r"\s+", " ", name)
-    return name
+    return "" if name.upper() in NO_TEACHER else name
+
+
+def clean_title(title: str) -> str:
+    title = re.sub(r"\s+", " ", title).strip(" -")
+    # Layout junk that shares the title column in some semester sheets.
+    title = re.sub(r"\s+(Online Classes|SEMINAR)$", "", title)
+    title = re.sub(r"\s+Merged\s+.*$", "", title)
+    return title.strip(" -")
 
 
 def main() -> None:
@@ -47,18 +69,16 @@ def main() -> None:
             continue
         program, sec, code, title, credits, instructor = m.groups()
         instructor = clean_teacher(instructor)
-        title = re.sub(r"\s+", " ", title).strip(" -")
-        if instructor.upper() in {"HYBRID", "TA", "ONLINE CLASSES"}:
-            continue
-        if len(title) < 4 or len(instructor) < 4:
+        title = clean_title(title)
+        if len(title) < 4:
             continue
         section = f"{program}-{sec.upper()}"
-        is_lab = credits.strip() == "LAB"
+        is_lab = credits.strip().lower() == "lab"
         # Weekly sessions: lab = one 3h block, 3+ credit theory = two 1.5h
         # lectures, smaller theory = one lecture. This mirrors the grid.
         if is_lab:
             sessions = 1
-        elif credits.strip().startswith(("3", "4")):
+        elif credits.strip()[:1] in ("3", "4"):
             sessions = 2
         else:
             sessions = 1
@@ -78,10 +98,10 @@ def main() -> None:
     rows = unique
 
     sections = sorted({r["section"] for r in rows})
-    teachers = sorted({r["teacher"] for r in rows})
+    teachers = sorted({r["teacher"] for r in rows if r["teacher"]})
     dataset = {
         "meta": {
-            "source": "COMSATS CS Fall 2026 official timetable PDF, course tables parsed with pdftotext",
+            "source": "COMSATS CS Fall 2026 official timetable PDF, course tables parsed with pdftotext (all layout variants, 50 sections)",
             "programs": ["BCS", "BSE", "BAI", "BDS", "BCT"],
             "days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
             "periods": ["08:30", "10:00", "11:30", "13:00", "14:30", "16:00"],
@@ -95,6 +115,9 @@ def main() -> None:
     }
     out = HERE / "department.json"
     out.write_text(json.dumps(dataset, indent=1))
+    # The static web demo ships the same dataset.
+    (HERE.parent / "web" / "department.json").write_text(
+        json.dumps(dataset, indent=1))
     total_sessions = sum(r["sessions"] for r in rows)
     print(f"rows={len(rows)} sections={len(sections)} teachers={len(teachers)} "
           f"sessions={total_sessions}")
@@ -106,7 +129,8 @@ def main() -> None:
     print("sessions per section min/max:", min(per_section.values()), max(per_section.values()))
     load = Counter()
     for r in rows:
-        load[r["teacher"]] += r["sessions"]
+        if r["teacher"]:
+            load[r["teacher"]] += r["sessions"]
     print("teacher load max:", load.most_common(5))
 
 
