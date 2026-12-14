@@ -6,6 +6,9 @@ techniques into one pipeline and presents the result in a modern dashboard
 with live evolution charting.
 
 CSC262 Artificial Intelligence semester final project.
+
+Live demo: https://hayyankhan062.github.io/smart-timetable-scheduler/
+Repository: https://github.com/HayyanKhan062/smart-timetable-scheduler
 CLO-5: implement fundamental AI algorithms and techniques using appropriate
 software tools. CLO-6: develop an AI-based solution for a real-world problem
 by integrating appropriate AI techniques.
