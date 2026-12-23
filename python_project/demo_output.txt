@@ -1,0 +1,198 @@
+Smart University Timetable Scheduler: full demo
+Muhammad Hayyan Khan, SP25-BCS-062 and Muhammad Awais, SP25-BCS-110, CSC262 AI lab
+
+STEP 1: PYTHON DATA, MEMORY AND RULES (Lab 01, 02)
+Sections: 50, course rows: 450, weekly sessions: 704
+Lecture rooms: 22, lab rooms: 12, teachers in sessions: 182
+Forward chaining fires production rules on session facts and
+derives scheduling prerequisites. Two examples:
+BCS-1A CSC101 (theory) taught by Ayesha Hussain:
+  [R3-theory-room] requires a lecture room
+  [R4-theory-duration] occupies one 90-minute period
+  [R8-same-course-spread] repeat lectures of CSC101 for BCS-1A should fall on different days
+  [R5-teacher-single-booking] teacher Ayesha Hussain cannot teach two sessions in the same period
+  [R6-section-single-booking] section BCS-1A cannot attend two sessions in the same period
+  [R7-room-single-booking] a room cannot host two sessions in the same period
+BCS-1A CSC101 (lab) taught by Waliya Fatima:
+  [R1-lab-room] requires a computer lab room, not a lecture room
+  [R2-lab-duration] occupies one 3-hour block (2 consecutive periods, same day)
+  [R5-teacher-single-booking] teacher Waliya Fatima cannot teach two sessions in the same period
+  [R6-section-single-booking] section BCS-1A cannot attend two sessions in the same period
+  [R7-room-single-booking] a room cannot host two sessions in the same period
+Derived prerequisite facts for all sessions: 4076
+Lab 01/02 data structures and memory: lists hold courses and
+sessions, dicts hold indexes, sets hold teachers and sections,
+tuples hold (day, period, room) slots.
+Dataset size in memory: 272.8 KB, section index: 31.9 KB, tracemalloc current: 20.7 KB, peak: 20.8 KB
+Teacher assignment search (BCS-4B, 11 offerings): assigned 11, unassigned 0, search nodes 11, complete: True
+
+STEP 2: FULL CSP SOLVE (Lab 11) (backtracking, MRV, forward checking)
+Sessions placed: 704/704, clashes: 0, same-course same-day violations: 0
+Search nodes: 130944, backtracks/restarts: 0, time: 9.977 s
+Initial fitness: -836.70
+
+STEP 3: CSP ARC CONSISTENCY (Lab 11) (AC-3), LCV AND DEGREE HEURISTIC
+Subset CSP: re-schedule section BCS-4B while the other sections
+stay fixed. Variables are its sessions, domains are legal
+(day, start, room) values, constraints are no teacher, section
+or room overlap and repeat lectures on different days.
+Six sessions are pinned to their solved slot (already announced).
+Variables: 16, total domain values before AC-3: 2101, after AC-3: 1749
+AC-3 arcs processed: 345, values pruned: 352, domain wipeout: False
+Domains verified arc consistent: True
+Biggest pruning: BCS-4B CSC210 (theory) domain 231 -> 189 values
+LCV ordering for BCS-4B CSC262 (theory): least constraining value Thu period 3 room 106 eliminates 6 neighbour values, most constraining eliminates 198 neighbour values
+Backtracking with forward checking and LCV on the subset,
+comparing variable ordering strategies:
+Strategy        Solved   Nodes    Backtracks   Time (s)  
+MRV only        True     16       0            0.023     
+MRV + degree    True     16       0            0.0224    
+Degree only     True     16       0            0.0241    
+
+STEP 4: GENETIC ALGORITHM (Lab 09) (25 generations for demo runtime)
+Tournament selection, section-block crossover with clash repair,
+mutation and elitism. Fitness penalises section and teacher
+gaps, late classes, room spread and uneven day loads.
+Population: 24, generations: 25, time: 10.317 s
+Fitness: -836.7 -> -776.0, clashes: 0, hill-climbing polish moves inside GA: 31
+Fitness breakdown: {'section_gaps': 57, 'teacher_gaps': 41, 'late_sessions': 4, 'room_spread': 575, 'day_imbalance': 201.3, 'penalty': 776.0}
+
+STEP 5: LOCAL SEARCH (Lab 07), HILL CLIMBING VS SIMULATED ANNEALING
+Algorithm               Iterations  Accepted   Fitness before  Fitness after  Clashes  Time (s) 
+Hill climbing           1200        10         -776.0          -768.8         0        1.541    
+Simulated annealing     1200        35         -776.0          -763.9         0        1.469    
+Simulated annealing accepted 7 worse moves while cooling from 2.0 to 0.05 (probability exp(delta/T)).
+Keeping the simulated annealing result for the next steps.
+
+STEP 6: SEARCH ALGORITHMS (Lab 03, 04, 05, 06) ON A RELOCATION PROBLEM
+State: (day, period, room) of one session. Actions: move to a
+neighbouring day or period, or change room. Goal test: reach
+the target slot. Path cost: entering a slot costs 1 plus 2 per
+conflict in that slot plus 1 for the last period, so crowded
+slots are expensive. UCS uses a priority queue on g(n), A*
+uses f(n) = g(n) + h(n) with Manhattan and Euclidean h, both
+admissible because every action costs at least 1.
+Relocating BCS-1A CSC101 (theory) taught by Ayesha Hussain
+Initial state: Mon period 1 room 209
+Goal state: Sat period 5 room 105 (conflicts there: 0)
+Algorithm       Nodes expanded  Path length  Path cost  Time (s)  
+BFS             772             10           44         0.0096    
+DFS             158             39           135        0.0023    
+UCS             524             11           18         0.0081    
+Greedy          11              10           44         0.0004    
+A*-Manhattan    324             11           18         0.0051    
+A*-Euclidean    404             12           18         0.0059    
+
+STEP 7: KNOWLEDGE-BASED SYSTEM (Horn clauses)
+Forward chaining: firing queue runs the Horn clauses to
+deductive closure over BCS-4B session facts plus busy facts
+from the whole solved timetable.
+Rule firings: 9, facts derived: 2325, total facts in closure: 5603, feasible slots derived: 1989
+Conflicts resolved by priority then specificity: 15
+Example conflict on verdict(292, 4, 1): kept reject from rule verdict-reject-teacher-overload, dropped accept from rule verdict-accept-morning (higher priority, then specificity)
+Backward chaining on a fresh fact base (no derived facts),
+with a visited-goal set preventing circular reasoning:
+Query 1 (should be true): preferred(BCS-1A CSC101 (theory), Wed period 2 room 105)
+  goal preferred(0, 2, 2, 105) via rule preferred-from-recommended: preferred(?s, ?d, ?p, ?r) :- recommended(?s, ?d, ?p, ?r).
+    goal recommended(0, 2, 2, 105) via rule recommended-morning: recommended(?s, ?d, ?p, ?r) :- feasible(?s, ?d, ?p, ?r), morning(?p).
+      goal feasible(0, 2, 2, 105) via rule feasible-theory: feasible(?s, ?d, ?p, ?r) :- kind(?s, theory), teacher_of(?s, ?t), section_of(?s, ?sec), room_type(?r, lecture), slot(?d, ?p), not busy_teacher(?t, ?d, ?p), not busy_section(?sec, ?d, ?p), not busy_room(?r, ?d, ?p).
+        negation holds: no fact busy_teacher(Ayesha Hussain, 2, 2)
+        negation holds: no fact busy_section(BCS-1A, 2, 2)
+        negation holds: no fact busy_room(105, 2, 2)
+      proved feasible(0, 2, 2, 105) by feasible-theory
+      goal feasible(0, 2, 2, 105) via rule feasible-lab: feasible(?s, ?d, ?p, ?r) :- kind(?s, lab), teacher_of(?s, ?t), section_of(?s, ?sec), room_type(?r, lab), lab_start(?d, ?p), next_period(?p, ?p2), not busy_teacher(?t, ?d, ?p), not busy_teacher(?t, ?d, ?p2), not busy_section(?sec, ?d, ?p), not busy_section(?sec, ?d, ?p2), not busy_room(?r, ?d, ?p), not busy_room(?r, ?d, ?p2).
+        FAILED: kind(0, lab)
+      rule feasible-lab failed for feasible(0, 2, 2, 105)
+    proved recommended(0, 2, 2, 105) by recommended-morning
+    goal recommended(0, 2, 2, 105) via rule recommended-from-preferred: recommended(?s, ?d, ?p, ?r) :- preferred(?s, ?d, ?p, ?r).
+      circular goal skipped: preferred(0, 2, 2, 105) already on proof path
+    rule recommended-from-preferred failed for recommended(0, 2, 2, 105)
+  proved preferred(0, 2, 2, 105) by preferred-from-recommended
+Result: True
+Query 2 (should be false): feasible(BCS-1B CSC101 (theory), Mon period 1 room 209), room already occupied by BCS-1A CSC101 (theory)
+  goal feasible(13, 0, 1, 209) via rule feasible-theory: feasible(?s, ?d, ?p, ?r) :- kind(?s, theory), teacher_of(?s, ?t), section_of(?s, ?sec), room_type(?r, lecture), slot(?d, ?p), not busy_teacher(?t, ?d, ?p), not busy_section(?sec, ?d, ?p), not busy_room(?r, ?d, ?p).
+    negation failed: busy_teacher(Ayesha Hussain, 0, 1) is a fact
+  rule feasible-theory failed for feasible(13, 0, 1, 209)
+  goal feasible(13, 0, 1, 209) via rule feasible-lab: feasible(?s, ?d, ?p, ?r) :- kind(?s, lab), teacher_of(?s, ?t), section_of(?s, ?sec), room_type(?r, lab), lab_start(?d, ?p), next_period(?p, ?p2), not busy_teacher(?t, ?d, ?p), not busy_teacher(?t, ?d, ?p2), not busy_section(?sec, ?d, ?p), not busy_section(?sec, ?d, ?p2), not busy_room(?r, ?d, ?p), not busy_room(?r, ?d, ?p2).
+    FAILED: kind(13, lab)
+  rule feasible-lab failed for feasible(13, 0, 1, 209)
+  FAILED: feasible(13, 0, 1, 209)
+Result: False
+
+STEP 8: CLASSIFICATION, PERCEPTRON (Lab 13)
+Labels come from really applying sampled clash-free moves and
+checking fitness. The dataset is balanced improving/other.
+Examples: 500 (sampled moves tried: 5806), train: 400, test: 100
+Train accuracy: 0.785, test accuracy: 0.790
+Confusion matrix on test data: TP 51, TN 28, FP 20, FN 1
+Precision: 0.718, recall: 0.981
+Strongest learned weights:
+  teacher load that day: -1.167
+  teacher classes next to slot: 0.750
+  section classes next to slot: 0.700
+  current is last period: 0.600
+  distance to section classes: -0.567
+Top 5 fresh moves ranked by the perceptron, checked for real:
+  BDS-7 CSC418 (lab) -> Fri period 4 room CL-6: perceptron score 1.183, real fitness change 0.2
+  BCS-3B EEE240 (theory) -> Wed period 4 room G-06: perceptron score 1.133, real fitness change -4.0
+  BAI-2 MTH092 (theory) -> Sat period 4 room 206: perceptron score 0.775, real fitness change 1.0
+  BCT-6 MTH231 (theory) -> Mon period 4 room 108: perceptron score 0.775, real fitness change 1.0
+  BCS-1B HUM104 (theory) -> Mon period 4 room B-09: perceptron score 0.775, real fitness change -0.2
+Of the top 5, 3 really improve fitness.
+
+STEP 9: REGRESSION, PREDICTING FITNESS CHANGE (Lab 14)
+Linear regression by gradient descent predicts how much a
+move changes fitness, so fresh moves can be ranked by
+predicted gain before really applying them.
+Examples: 300, train: 240, test: 60
+Test MSE: 15.4, MAE: 3.15, R2: 0.45
+Top 5 fresh moves ranked by predicted gain, checked for real:
+  BDS-8 DSC499 (theory) -> Fri period 2 room 307: predicted -3.16, real -2.0
+  BAI-5 AIC270 (lab) -> Fri period 4 room CL-12: predicted -3.33, real 0.0
+  BCS-6A CSC312 (theory) -> Mon period 3 room G-05: predicted -3.48, real 0.2
+  BCT-7 CSC418 (lab) -> Sat period 4 room CL-11: predicted -5.34, real -9.0
+  BSE-2A BIO310 (theory) -> Thu period 5 room G-06: predicted -5.51, real 1.8
+
+STEP 10: KNOWLEDGE GRAPH DATABASE (Lab 15)
+Teachers, sections, courses, sessions, rooms and slots are
+nodes. Teaches, attends, uses_room and at_slot are edges.
+This is a local graph database in pure Python, same idea as
+Neo4j property graphs and Cypher queries, no server needed.
+Graph nodes: 831, edges: 3520
+Query: sessions taught by Ayesha Hussain: 9
+Query: sessions attended by BCS-4B: 16
+Query: sessions using room 209: 25
+Shortest path teacher to room: Teacher:Ayesha Hussain -> Session:BCS-1A CSC101 (theory) -> Room:209
+Reasoning query: free lecture rooms Monday period 0: 2 rooms, for example 110, B-09
+
+STEP 11: MINIMAX WITH ALPHA-BETA PRUNING (Lab 10)
+Disruption (teacher unavailable or room closed for a day)
+minimises fitness minus 30 per unplaced session. The
+department repair move maximises it. Depth is 3 plies:
+disruption, repair, disruption.
+Score before any disruption: -763.9
+Plain minimax: value -1096.5, nodes visited 398, worst disruption: room G-08 closed day 3 (6 sessions displaced)
+  Best repair: place BCS-2A HUM120 (theory) at Thu period 5 room 208, value after repair and second disruption: -1096.5
+Alpha-beta: value -1096.5, nodes visited 277, worst disruption: room G-08 closed day 3 (6 sessions displaced)
+  Best repair: place BCS-2A HUM120 (theory) at Thu period 5 room 208, value after repair and second disruption: -1096.5
+
+STEP 12: FINAL SUMMARY
+Final timetable: 704/704 sessions placed, clashes: 0, fitness: -763.90
+Breakdown: {'section_gaps': 52, 'teacher_gaps': 38, 'late_sessions': 5, 'room_spread': 572, 'day_imbalance': 211.7, 'penalty': 763.9}
+Concept                                     Where shown                 
+Lab 01 Python basics                        Whole project, Step 1       
+Lab 02 data structures and memory           Step 1 memory report        
+Lab 03 DFS                                  Step 6                      
+Lab 04 BFS and UCS                          Step 6                      
+Lab 05 Greedy Best-First                    Step 6                      
+Lab 06 A* search                            Step 6                      
+Lab 07 hill climbing, simulated annealing   Step 5                      
+Lab 09 genetic algorithm                    Step 4                      
+Lab 10 minimax, alpha-beta                  Step 11                     
+Lab 11 CSP, AC-3, MRV, LCV                  Steps 2 and 3               
+Lab 12 Google Colab notebook                Notebook file in project    
+Lab 13 classification                       Step 8 perceptron           
+Lab 14 regression                           Step 9 linear regression    
+Lab 15 graph database reasoning             Step 10 knowledge graph     
+Horn clauses, forward/backward chaining     Steps 1 and 7               
+Total demo time: 36.0 s
