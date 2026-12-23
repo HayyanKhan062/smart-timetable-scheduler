@@ -222,7 +222,7 @@ def step_search(ctx):
     print()
 
 def step_knowledge_base(ctx):
-    print("STEP 7: KNOWLEDGE-BASED SYSTEM (Horn clauses)")
+    print("STEP 7: KNOWLEDGE REPRESENTATION (Lab 15)")
     sessions, assignment = ctx["sessions"], ctx["assignment"]
     print("Forward chaining: firing queue runs the Horn clauses to")
     print("deductive closure over BCS-4B session facts plus busy facts")
@@ -415,7 +415,7 @@ def step_summary(ctx):
         ("Lab 13 classification", "Step 8 perceptron"),
         ("Lab 14 regression", "Step 9 linear regression"),
         ("Lab 15 graph database reasoning", "Step 10 knowledge graph"),
-        ("Horn clauses, forward/backward chaining", "Steps 1 and 7"),
+        ("Lab 15 knowledge representation, chaining", "Steps 1 and 7"),
     ]
     print(f"{'Concept':<44}{'Where shown':<28}")
     for concept, where in rows:

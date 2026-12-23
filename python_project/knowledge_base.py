@@ -1,4 +1,4 @@
-# Lab 4 knowledge based system with Horn clauses.
+# Lab 15 knowledge representation: rules with forward/backward chaining.
 from collections import deque
 
 class Rule:

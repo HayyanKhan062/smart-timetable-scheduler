@@ -93,15 +93,15 @@ The saved output of one full demo run is in `demo_output.txt`.
 6. `search_algorithms.py` compares BFS, DFS, UCS, Greedy Best-First
    and A* (Manhattan and Euclidean heuristics) on relocating one
    session to a free target slot with least disruption.
-7. `knowledge_base.py` is a Horn clause knowledge base with forward
+7. `knowledge_base.py` is the Lab 15 knowledge representation rule base with forward
    chaining to deductive closure, backward chaining proof traces,
    conflict resolution and circular reasoning prevention.
 8. `perceptron.py` trains a single layer perceptron to predict whether
    a candidate move improves fitness, then ranks fresh moves with it.
 9. `minimax.py` plays disruption versus repair with minimax and
    alpha-beta pruning.
-10. `teacher_assignment.py` assigns teachers to course offerings with
-    backtracking search under expertise and credit hour limits.
+10. `teacher_assignment.py` is a Lab 11 CSP application: it assigns teachers
+    to course offerings with backtracking under expertise and credit limits.
 
 `main.py` ties everything together as the demo and the menu.
 `data/department.json` is the department dataset parsed from the

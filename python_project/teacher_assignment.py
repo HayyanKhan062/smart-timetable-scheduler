@@ -1,4 +1,4 @@
-# Teacher assignment search.
+# Lab 11 application: teacher assignment by CSP backtracking search.
 import re
 
 class Teacher:

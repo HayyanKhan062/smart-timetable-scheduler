@@ -3,8 +3,8 @@
 Group: Muhammad Hayyan Khan (SP25-BCS-062) and Muhammad Awais (SP25-BCS-110).
 Instructor: Rasool Bukhsh.
 
-Manual: AIC262 Introduction to AI Lab Manual. Every lab concept is used
-on the real department timetable. Run `python3 main.py --demo`.
+Manual: AIC262 Introduction to AI Lab Manual. Only lab manual concepts are used,
+on the real department timetable. No concept outside the manual is claimed. Run `python3 main.py --demo`.
 Lab 08 is the midterm and Lab 16 is the final exam, so they have no
 concept to implement.
 
@@ -24,4 +24,4 @@ concept to implement.
 | Lab 13 | Supervised ML Classification | Perceptron classifier predicts improving moves from labelled sampled moves; train/test split, accuracy, confusion matrix, precision, recall | `perceptron.py` | Step 8 |
 | Lab 14 | Supervised ML Regression | Linear regression by gradient descent predicts fitness change of a move; MSE, MAE, R2 on held-out data; ranks fresh moves | `regression.py` | Step 9 |
 | Lab 15 | Knowledge Representation and Reasoning, graph databases | Timetable as knowledge graph: teacher, section, course, session, room, slot nodes with teaches, attends, uses_room, at_slot edges; graph queries, shortest path, free-room reasoning. Local pure-Python graph, same idea as Neo4j property graph and Cypher, no server needed | `graph_database.py` | Step 10 |
-| Extra | Horn clauses, forward and backward chaining, conflict resolution, circular reasoning prevention | Rules derive prerequisites and feasible slots; backward chaining proves slot queries with trace | `rules_engine.py`, `knowledge_base.py` | Steps 1, 7 |
+| Lab 15 | Knowledge representation: rules, forward and backward chaining (part of Lab 15 reasoning) | Rules derive prerequisites and feasible slots; backward chaining proves slot queries with trace | `rules_engine.py`, `knowledge_base.py` | Steps 1, 7 |

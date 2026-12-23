@@ -9,10 +9,10 @@ derives scheduling prerequisites. Two examples:
 BCS-1A CSC101 (theory) taught by Ayesha Hussain:
   [R3-theory-room] requires a lecture room
   [R4-theory-duration] occupies one 90-minute period
-  [R8-same-course-spread] repeat lectures of CSC101 for BCS-1A should fall on different days
   [R5-teacher-single-booking] teacher Ayesha Hussain cannot teach two sessions in the same period
   [R6-section-single-booking] section BCS-1A cannot attend two sessions in the same period
   [R7-room-single-booking] a room cannot host two sessions in the same period
+  [R8-same-course-spread] repeat lectures of CSC101 for BCS-1A should fall on different days
 BCS-1A CSC101 (lab) taught by Waliya Fatima:
   [R1-lab-room] requires a computer lab room, not a lecture room
   [R2-lab-duration] occupies one 3-hour block (2 consecutive periods, same day)
@@ -28,7 +28,7 @@ Teacher assignment search (BCS-4B, 11 offerings): assigned 11, unassigned 0, sea
 
 STEP 2: FULL CSP SOLVE (Lab 11) (backtracking, MRV, forward checking)
 Sessions placed: 704/704, clashes: 0, same-course same-day violations: 0
-Search nodes: 130944, backtracks/restarts: 0, time: 9.977 s
+Search nodes: 130944, backtracks/restarts: 0, time: 13.966 s
 Initial fitness: -836.70
 
 STEP 3: CSP ARC CONSISTENCY (Lab 11) (AC-3), LCV AND DEGREE HEURISTIC
@@ -45,22 +45,22 @@ LCV ordering for BCS-4B CSC262 (theory): least constraining value Thu period 3 r
 Backtracking with forward checking and LCV on the subset,
 comparing variable ordering strategies:
 Strategy        Solved   Nodes    Backtracks   Time (s)  
-MRV only        True     16       0            0.023     
-MRV + degree    True     16       0            0.0224    
-Degree only     True     16       0            0.0241    
+MRV only        True     16       0            0.0422    
+MRV + degree    True     16       0            0.0231    
+Degree only     True     16       0            0.0244    
 
 STEP 4: GENETIC ALGORITHM (Lab 09) (25 generations for demo runtime)
 Tournament selection, section-block crossover with clash repair,
 mutation and elitism. Fitness penalises section and teacher
 gaps, late classes, room spread and uneven day loads.
-Population: 24, generations: 25, time: 10.317 s
+Population: 24, generations: 25, time: 14.591 s
 Fitness: -836.7 -> -776.0, clashes: 0, hill-climbing polish moves inside GA: 31
 Fitness breakdown: {'section_gaps': 57, 'teacher_gaps': 41, 'late_sessions': 4, 'room_spread': 575, 'day_imbalance': 201.3, 'penalty': 776.0}
 
 STEP 5: LOCAL SEARCH (Lab 07), HILL CLIMBING VS SIMULATED ANNEALING
 Algorithm               Iterations  Accepted   Fitness before  Fitness after  Clashes  Time (s) 
-Hill climbing           1200        10         -776.0          -768.8         0        1.541    
-Simulated annealing     1200        35         -776.0          -763.9         0        1.469    
+Hill climbing           1200        10         -776.0          -768.8         0        2.078    
+Simulated annealing     1200        35         -776.0          -763.9         0        1.977    
 Simulated annealing accepted 7 worse moves while cooling from 2.0 to 0.05 (probability exp(delta/T)).
 Keeping the simulated annealing result for the next steps.
 
@@ -76,12 +76,12 @@ Relocating BCS-1A CSC101 (theory) taught by Ayesha Hussain
 Initial state: Mon period 1 room 209
 Goal state: Sat period 5 room 105 (conflicts there: 0)
 Algorithm       Nodes expanded  Path length  Path cost  Time (s)  
-BFS             772             10           44         0.0096    
-DFS             158             39           135        0.0023    
-UCS             524             11           18         0.0081    
-Greedy          11              10           44         0.0004    
-A*-Manhattan    324             11           18         0.0051    
-A*-Euclidean    404             12           18         0.0059    
+BFS             772             10           44         0.0172    
+DFS             158             39           135        0.0049    
+UCS             524             11           18         0.0121    
+Greedy          11              10           44         0.0006    
+A*-Manhattan    324             11           18         0.0052    
+A*-Euclidean    404             12           18         0.0064    
 
 STEP 7: KNOWLEDGE-BASED SYSTEM (Horn clauses)
 Forward chaining: firing queue runs the Horn clauses to
@@ -89,7 +89,7 @@ deductive closure over BCS-4B session facts plus busy facts
 from the whole solved timetable.
 Rule firings: 9, facts derived: 2325, total facts in closure: 5603, feasible slots derived: 1989
 Conflicts resolved by priority then specificity: 15
-Example conflict on verdict(292, 4, 1): kept reject from rule verdict-reject-teacher-overload, dropped accept from rule verdict-accept-morning (higher priority, then specificity)
+Example conflict on verdict(295, 4, 1): kept reject from rule verdict-reject-teacher-overload, dropped accept from rule verdict-accept-morning (higher priority, then specificity)
 Backward chaining on a fresh fact base (no derived facts),
 with a visited-goal set preventing circular reasoning:
 Query 1 (should be true): preferred(BCS-1A CSC101 (theory), Wed period 2 room 105)
@@ -195,4 +195,4 @@ Lab 13 classification                       Step 8 perceptron
 Lab 14 regression                           Step 9 linear regression    
 Lab 15 graph database reasoning             Step 10 knowledge graph     
 Horn clauses, forward/backward chaining     Steps 1 and 7               
-Total demo time: 36.0 s
+Total demo time: 49.3 s
