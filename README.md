@@ -88,29 +88,6 @@ Tests:
 python3 -m pytest tests/ -q   # or: python3 tests/test_solver.py
 ```
 
-## UI design references
-
-Five references were researched and compared before building the interface:
-
-1. shadcn/ui dashboard blocks, https://ui.shadcn.com/blocks : app shell,
-   KPI cards, chart card, token theming for light and dark mode.
-2. Linear, https://linear.app : neutral restraint, one accent, status
-   signalling, dense readable typography.
-3. Notion Calendar, https://www.notion.com/blog/introducing-notion-calendar :
-   calm week grid, soft subject tints, title-first event cells.
-4. FullCalendar, https://fullcalendar.io/demos : time gutter, spanning lab
-   blocks, room resource views.
-5. ClassPro, https://github.com/suduolabs/ClassPro : student-first timetable
-   reading and mobile behaviour.
-
-Chosen direction: shadcn dashboard shell plus Notion Calendar soft-tint grid
-plus Linear restraint, with FullCalendar grid logic underneath. It won
-because it is clean, professional and light-first, keeps one deep green
-accent, uses subject colour only inside the grid, and still feels like a
-product a department could adopt: KPI cards with animated counters, live
-fitness chart, sticky timetable grid, teacher and room views, what-if
-controls, dark and light themes, print export, and tasteful motion in every
-section (entrance stagger, hover lift, cell cascade, animated progress).
 
 ## Customization: using it next semester
 
@@ -177,8 +154,3 @@ live clash warnings, room utilization heatmap, student elective clash
 checker, change notifications, multi-department rollout, and a shared
 backend so a whole department edits one dataset.
 
-## References
-
-Russell, S. and Norvig, P., Artificial Intelligence: A Modern Approach
-(CSP and local search chapters). Goldberg, D. E., Genetic Algorithms in
-Search, Optimization, and Machine Learning.

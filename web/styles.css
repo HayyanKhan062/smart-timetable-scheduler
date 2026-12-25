@@ -1,6 +1,5 @@
-/* Design direction: shadcn dashboard shell, Notion Calendar soft-tint grid,
-   Linear restraint. Tokens switch for dark mode. Motion is tasteful:
-   entrance rise, hover lift, animated counters, chart draw, cell stagger. */
+/* Theme tokens switch for dark mode. Motion: entrance rise, hover lift,
+   animated counters, chart draw, cell stagger. */
 :root {
   --bg: #F7F8F7; --surface: #FFFFFF; --surface-2: #EFF2EF;
   --text: #171A17; --muted: #5F6B60; --border: #E1E7E1;
